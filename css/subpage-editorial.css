@@ -167,3 +167,10 @@
 .sd-subpage .sd-sub-heading .sd-kicker { text-align: left; }
 .sd-subpage #sdMain :is(.sd-sub-button, .sd-sub-arrow-link):focus-visible,
 .sd-subpage .sd-subanchors a:focus-visible { outline-offset: -3px; }
+
+/* Keep the live contact action in the sticky bar when online links are empty. */
+.sd-subpage .sd-bottom-cta a[data-placeholder-link="true"] { display: none !important; }
+.sd-subpage .sd-bottom-cta:has(a[data-placeholder-link="true"]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.sd-subpage .sd-bottom-cta:has(.js-reservation-url[data-placeholder-link="true"]):has(.js-kakao-url[data-placeholder-link="true"]) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
