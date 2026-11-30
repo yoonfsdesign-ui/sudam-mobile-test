@@ -73,11 +73,11 @@
  if(gallery){
    const assetsPrefix=gallery.dataset.assetPrefix||'../images/';
    const rooms=[
-     {category:'외관',title:'수담한정식 외관',desc:'매장 방문 전 위치와 외관을 확인할 수 있는 영역입니다.',file:'valet-building.jpg'},
-     {category:'로비',title:'로비 및 입구',desc:'방문 고객을 맞이하는 매장 공간을 살펴보세요.'},
-     {category:'프라이빗룸',title:'프라이빗룸',desc:'소중한 모임을 위한 독립된 공간입니다.'},
-     {category:'행사 공간',title:'행사 공간',desc:'기업 및 단체 모임에 활용되는 공간입니다.'},
-     {category:'프라이빗룸',title:'다양한 공간 구성',desc:'실제 공간 사진과 수용 인원 정보는 확인 후 추가됩니다.'}
+     {category:'외관',title:'수담한정식 외관',desc:'매장이 있는 조양빌딩 외관입니다.',file:'valet-building.jpg'},
+     {category:'로비',title:'로비 및 입구',desc:'방문 고객을 맞이하는 매장 공간을 살펴보세요.',file:'strength-01-room.jpg'},
+     {category:'프라이빗룸',title:'프라이빗룸',desc:'소중한 모임을 위한 독립된 공간입니다.',file:'space-01.jpg'},
+     {category:'행사 공간',title:'행사 공간',desc:'기업 및 단체 모임에 활용되는 공간입니다.',file:'space-02.jpg'},
+     {category:'프라이빗룸',title:'다양한 공간 구성',desc:'모임 규모에 따라 이용 가능한 공간은 예약 상담에서 확인해 주세요.',file:'space-03.jpg'}
    ];
    const filters=$$('[data-gallery-filter]');
    const view=$('[data-gallery-zoom]',gallery);
