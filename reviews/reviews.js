@@ -1,3 +1,4 @@
+import { courses, priceText, courseLabel } from '../menu/catalog.js?v=20261130-1';
 import { stories } from './stories.js?v=20261130-1';
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -15,11 +16,10 @@ const occasions = {
   vip: '비즈니스 · VIP',
   wedding: '하우스웨딩',
 };
-const courseLinks = {
-  대감상: config.course_daegam,
-  진연상: config.course_jinyeon,
-  수라상: config.course_sura,
-};
+const courseLinks = new Map(Object.entries(courses).map(([id, course]) => [course.name, {
+  course,
+  url: `${config.nav_menu}course/${id}/`,
+}]));
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
@@ -32,7 +32,7 @@ function readFilters() {
   return {
     type: Object.hasOwn(occasions, type) ? type : 'all',
     size: ['2-4', '5-10', '11-20', '21-50', '51+'].includes(size) ? size : 'all',
-    course: Object.hasOwn(courseLinks, course) ? course : 'all',
+    course: courseLinks.has(course) ? course : 'all',
   };
 }
 
@@ -191,7 +191,7 @@ function setupDetail(detail) {
   document.title = `${story.title} | 수담한정식`;
   const occasion = occasions[story.occasion];
   const occasionLink = config['meeting_' + story.occasion];
-  const courseLink = courseLinks[story.relatedCourse];
+  const courseLink = courseLinks.get(story.relatedCourse);
   const reservation = config.nav_reservation;
   const related = stories.filter(entry => entry.id !== story.id && entry.occasion === story.occasion);
   const browseSimilar = related.length ? `${root}?type=${story.occasion}#all-reviews` : `${root}#all-reviews`;
@@ -212,7 +212,7 @@ function setupDetail(detail) {
     <section class="sd-review-planning" aria-labelledby="sdPlanHeading">
       <h2 id="sdPlanHeading">비슷한 자리를 준비하신다면</h2>
       ${occasionLink ? `<a href="${escape(occasionLink)}"><span>모임 안내<strong>${occasion}</strong></span><span aria-hidden="true">↗</span></a>` : ''}
-      ${courseLink ? `<a href="${escape(courseLink)}"><span>함께 볼 코스<strong>${escape(story.relatedCourse)}</strong></span><span aria-hidden="true">↗</span></a>` : ''}
+      ${courseLink ? `<a href="${escape(courseLink.url)}"><span>함께 볼 코스<strong>${escape(courseLabel(courseLink.course))}</strong><small>${priceText(courseLink.course)}</small></span><span aria-hidden="true">↗</span></a>` : ''}
     </section>
     <section class="sd-review-detail-booking" aria-label="예약 및 문의">
       <h2>수담에서의 모임을 준비하세요</h2>

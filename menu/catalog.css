@@ -1,0 +1,48 @@
+/* Course content only. Keep the existing menu and course page typography. */
+.sd-course-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--tone-card-border);
+}
+.sd-course-index li { border-bottom: 1px solid var(--tone-card-border); }
+.sd-course-index li:nth-child(odd) { border-right: 1px solid var(--tone-card-border); }
+.sd-course-index a {
+  display: grid;
+  gap: 3px;
+  min-height: 58px;
+  align-content: center;
+  padding: 8px 10px;
+  color: var(--tone-control-text);
+  font-size: 14px;
+}
+.sd-course-index small { color: var(--tone-chip-text); font-size: 11px; }
+.sd-lunch-course {
+  padding: 17px;
+  border: 1px solid var(--tone-card-border);
+  background: var(--tone-card);
+}
+.sd-lunch-course .sd-sub-price { display: block; margin: 8px 0 15px; }
+.sd-course-stage { padding-block: 14px; border-top: 1px solid var(--tone-card-border); }
+.sd-course-stage:last-child { border-bottom: 1px solid var(--tone-card-border); }
+.sd-course-stage h3 {
+  margin: 0 0 9px;
+  font: 500 18px/1.45 "Noto Serif KR", serif;
+}
+.sd-course-stage h3 span { margin-inline-end: 6px; color: var(--tone-chip-text); font-size: 12px; }
+.sd-course-stage ul, .sd-course-pair ul { margin: 0; padding-inline-start: 1.15em; }
+.sd-course-stage li, .sd-course-pair li { margin-block: 4px; overflow-wrap: anywhere; word-break: keep-all; }
+.sd-course-stage li { font-size: 14px; line-height: 1.65; }
+.sd-course-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sd-course-pair > div { min-width: 0; padding: 8px; }
+.sd-course-pair > div + div { border-inline-start: 1px solid var(--tone-card-border); }
+.sd-course-pair-header { color: var(--tone-control-text); background: var(--tone-meeting-card); }
+.sd-course-pair-header strong, .sd-course-pair-header span { display: block; overflow-wrap: anywhere; }
+.sd-course-pair-header strong { font-size: 13px; }
+.sd-course-pair-header span { font-size: 12px; }
+.sd-course-pair ul { font-size: 12px; line-height: 1.5; }
+.sd-course-comparison details { border-bottom: 1px solid var(--tone-card-border); }
+.sd-course-comparison summary { padding-block: 12px; min-height: 44px; font-size: 13px; font-weight: 650; cursor: pointer; }
+.sd-course-compare-alert[hidden] { display: none; }
