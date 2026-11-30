@@ -21,22 +21,87 @@
     }
   });
 
-  // Drawer
+  // Site navigation dialog with a separate scrolling region.
   const menuBtn=$('[data-sd-menu-open]');
   const closeBtn=$('[data-sd-menu-close]');
   const drawer=$('.sd-drawer');
   const dim=$('.sd-dim');
-  let lastFocus=null;
-  function setDrawer(open){
-    if(!drawer||!dim) return;
-    if(open){lastFocus=document.activeElement;drawer.classList.add('is-open');dim.classList.add('is-open');body.classList.add('sd-lock');menuBtn?.setAttribute('aria-expanded','true');setTimeout(()=>closeBtn?.focus(),30)}
-    else{drawer.classList.remove('is-open');dim.classList.remove('is-open');body.classList.remove('sd-lock');menuBtn?.setAttribute('aria-expanded','false');lastFocus?.focus?.()}
+  if(menuBtn && closeBtn && drawer && dim){
+    let outside=[], wasLocked=false;
+    const isOpen=()=>drawer.classList.contains('is-open');
+
+    function setDrawer(open){
+      if(open===isOpen()) return;
+      menuBtn.setAttribute('aria-expanded',String(open));
+      dim.classList.toggle('is-open',open);
+      drawer.classList.toggle('is-open',open);
+      if(open) wasLocked=body.classList.contains('sd-lock');
+      body.classList.toggle('sd-lock',open || wasLocked);
+      drawer.inert=!open;
+      if(open){
+        outside=[...drawer.parentElement.children,$('.sd-skip')].filter(element=>
+          element && element!==drawer && element!==dim && !element.inert
+        );
+        outside.forEach(element=>{element.inert=true});
+        closeBtn.focus({preventScroll:true});
+      }else{
+        outside.forEach(element=>{element.inert=false});
+        outside=[];
+        menuBtn.focus({preventScroll:true});
+      }
+    }
+
+    const pathOf=url=>url.pathname.replace(/\/index\.html$/,'/').replace(/\/$/,'');
+    function markDrawerLocation(){
+      const current=new URL(location.href);
+      const activeSection=$('.sd-primary-links [aria-current="page"]')?.dataset.urlKey;
+      $$('.sd-drawer-group',drawer).forEach(group=>{
+        const heading=$('.sd-drawer-section',group);
+        const details=$('details',group);
+        const active=heading.dataset.urlKey===activeSection;
+        const headingPath=pathOf(new URL(heading.href));
+        heading.removeAttribute('aria-current');
+        if(active) heading.setAttribute('aria-current',headingPath===pathOf(current)&&!current.hash ? 'page' : 'location');
+        let childActive=false;
+        $$('ul a',details).forEach(link=>{
+          const url=new URL(link.href);
+          const exact=pathOf(url)===pathOf(current) && (!url.search || url.search===current.search) && url.hash===current.hash;
+          link.removeAttribute('aria-current');
+          if(exact){link.setAttribute('aria-current',url.hash?'location':'page');childActive=true}
+        });
+        if(childActive){heading.setAttribute('aria-current','location');details.open=true}
+      });
+    }
+
+    menuBtn.addEventListener('click',()=>{
+      if(!isOpen()) markDrawerLocation();
+      setDrawer(!isOpen());
+    });
+    closeBtn.addEventListener('click',()=>setDrawer(false));
+    dim.addEventListener('click',()=>setDrawer(false));
+    drawer.addEventListener('click',event=>{
+      if(event.target.closest('a[href]')) setDrawer(false);
+    });
+    drawer.addEventListener('keydown',event=>{
+      if(event.key==='Escape'){
+        event.preventDefault();
+        setDrawer(false);
+      }
+      if(event.key==='Tab'){
+        const targets=$$('a[href],button,summary',drawer).filter(element=>element.getClientRects().length);
+        const first=targets[0],last=targets.at(-1);
+        if(event.shiftKey && document.activeElement===first){event.preventDefault();last?.focus()}
+        if(!event.shiftKey && document.activeElement===last){event.preventDefault();first?.focus()}
+      }
+    });
+    window.addEventListener('hashchange',markDrawerLocation);
+    window.addEventListener('pageshow',()=>setDrawer(false));
   }
-  menuBtn?.addEventListener('click',()=>setDrawer(true));
-  closeBtn?.addEventListener('click',()=>setDrawer(false));
-  dim?.addEventListener('click',()=>setDrawer(false));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape') setDrawer(false)});
-  $$('.sd-drawer a').forEach(a=>a.addEventListener('click',()=>setDrawer(false)));
+
+  // Keep the existing placeholder notice and identify unavailable non-language links.
+  $$(':is(.sd-footer,.sd-bottom-cta) a[data-placeholder-link="true"]:not([role="menuitem"]), .sd-family-menu a[data-placeholder-link="true"]').forEach(link=>{
+    link.setAttribute('aria-disabled','true');
+  });
 
   // Header 전체(브랜드바 + 수담/메뉴/모임/후기/예약)를 상단에 고정.
   // 실제 고정은 CSS position:sticky로 처리하고, 스크롤 시 그림자만 추가한다.
