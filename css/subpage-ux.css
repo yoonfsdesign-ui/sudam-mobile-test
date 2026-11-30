@@ -25,19 +25,13 @@
 }
 .sd-subpage #sdMain .sd-sub-space-view { touch-action: pan-y pinch-zoom; }
 
-.sd-subpage :is(a[href="#!"][data-url-key], a[data-placeholder-link="true"], .sd-prototype-note),
-.sd-subpage :is(.sd-language, .sd-family, .sd-footer-links--top, .sd-sns, .sd-drawer-language):not(:has(a[href]:not([href="#!"], [data-placeholder-link="true"]))),
-.sd-subpage .sd-language:not(:has(a[href]:not([href="#!"], [data-placeholder-link="true"]))) + .sd-globe {
+.sd-subpage #sdMain :is(a[href="#!"][data-url-key], a[data-placeholder-link="true"]) {
   display: none !important;
-}
-.sd-subpage:not([data-page="reservation"]) .sd-bottom-cta:has(a.phone):not(:has(a.js-reservation-url:not([href="#!"], [data-placeholder-link="true"]), a.js-kakao-url:not([href="#!"], [data-placeholder-link="true"]))) {
-  grid-template-columns: 1fr !important;
 }
 
 /* Off-screen navigation should be skipped by keyboard focus. */
 .sd-subpage :is(.sd-drawer:not(.is-open), .sd-bottom-cta.is-hidden) { visibility: hidden; }
 .sd-subpage .sd-drawer { overflow-y: auto; }
-.sd-subpage .sd-family-btn { min-height: 44px !important; }
 
 .sd-subpage .sd-subanchors { top: var(--sd-sub-header-height, 102px); }
 .sd-subpage #sdMain :is(.sd-sub-section[id], .sd-extras-panel[id], #beverage, #sdInvitationForm, #sdInvitePreview) {
@@ -268,3 +262,6 @@
   }
   .sd-subpage :is(.sd-drawer, .sd-dim, .sd-bottom-cta) { transition: none !important; }
 }
+
+/* Match the Default footer without loading homepage layout overrides. */
+.sd-subpage .sd-footer .sd-footer-links--top a + a::before { content: none !important; }
