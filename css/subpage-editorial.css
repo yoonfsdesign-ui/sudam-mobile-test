@@ -157,3 +157,13 @@
 [data-page="review_detail"] .sd-extra-detail-photo { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0; }
 [data-page="review_detail"] .sd-extra-detail-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
 [data-page="review_detail"] .sd-extra-detail-meta { background: none; border-radius: 0; }
+
+/* Maintain readable captions on photography and keep headings on one grid. */
+.sd-subpage .sd-editorial-hero::before {
+  background: linear-gradient(180deg, transparent 12%, rgb(35 23 15 / 29%) 50%, rgb(35 23 15 / 88%) 100%);
+}
+.sd-subpage .sd-editorial-hero .sd-sub-kicker { color: var(--tone-button-text); }
+.sd-subpage .sd-editorial-hero .sd-subornament { display: none; }
+.sd-subpage .sd-sub-heading .sd-kicker { text-align: left; }
+.sd-subpage #sdMain :is(.sd-sub-button, .sd-sub-arrow-link):focus-visible,
+.sd-subpage .sd-subanchors a:focus-visible { outline-offset: -3px; }

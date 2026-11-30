@@ -197,3 +197,15 @@
 @media (max-width: 359px) {
   [data-page="reservation"] .sd-extra-two-col { grid-template-columns: 1fr; }
 }
+
+.sd-location-map-label {
+  position: absolute;
+  z-index: 1;
+  inset: auto auto 15px var(--sd-gutter);
+  padding: 7px 10px;
+  border-left: 2px solid var(--tone-accent);
+  background: var(--tone-card);
+  color: var(--sd-sub);
+  font-size: 10px;
+}
+.sd-location-map-label strong { display: block; margin-top: 2px; color: var(--tone-control-text); font-size: 13px; }
