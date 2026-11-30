@@ -1,0 +1,176 @@
+/* Imported by the redesigned subpages only. */
+.sd-subpage {
+  --sd-editorial-paper: var(--tone-card);
+  --sd-editorial-ink: var(--tone-control-text);
+  --sd-editorial-rule: var(--tone-card-border);
+  --sd-editorial-serif: "Noto Serif KR", serif;
+}
+
+.sd-subpage .sd-editorial-hero {
+  min-height: clamp(325px, 95vw, 470px);
+  align-items: end;
+  justify-content: start;
+  padding: 30px var(--sd-gutter);
+  text-align: left;
+}
+.sd-subpage .sd-editorial-hero img { filter: none; }
+.sd-subpage .sd-editorial-hero::before {
+  background: linear-gradient(180deg, transparent 16%, rgb(35 23 15 / 86%) 100%);
+}
+.sd-subpage .sd-editorial-hero .sd-sub-kicker { margin-bottom: 8px; }
+.sd-subpage .sd-editorial-hero h1 { margin: 0 0 9px; line-height: 1.26; }
+.sd-subpage .sd-editorial-hero p { margin: 0; }
+.sd-subpage .sd-editorial-hero > div { min-width: 0; }
+
+.sd-subpage .sd-sub-section { padding-block: clamp(44px, 13vw, 70px); }
+.sd-subpage .sd-sub-heading { text-align: left; margin-bottom: 23px; }
+.sd-subpage .sd-sub-heading .sd-kicker { margin-bottom: 8px; }
+.sd-subpage .sd-sub-heading h2 {
+  font-family: var(--sd-editorial-serif);
+  font-size: clamp(24px, 7.4vw, 34px);
+  line-height: 1.38;
+}
+.sd-subpage .sd-sub-heading > p { margin-inline: 0; }
+.sd-subpage .sd-sub-heading .sd-subornament { display: none; }
+
+[data-page="menu"] .sd-editorial-hero img { object-position: center 66%; }
+[data-page="menu"] #courses { background: var(--sd-editorial-paper); }
+[data-page="menu"] #comparison { background: var(--tone-page); }
+[data-page="menu"] .sd-sub-menu-card {
+  margin-bottom: 26px;
+  border: 0;
+  border-bottom: 1px solid var(--sd-editorial-rule);
+  border-radius: 0;
+  background: transparent;
+}
+[data-page="menu"] .sd-sub-menu-card a > img { display: block; aspect-ratio: 5 / 4; object-position: center 56%; }
+[data-page="menu"] .sd-sub-menu-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 8px;
+  padding: 13px 0 18px;
+}
+[data-page="menu"] .sd-sub-menu-details .sd-sub-price { justify-self: end; margin: 0; font-size: 15px; }
+[data-page="menu"] .sd-sub-menu-details :is(.sd-sub-copy, .sd-sub-pills, .sd-sub-button) { grid-column: 1 / -1; margin: 0; }
+[data-page="menu"] .sd-sub-menu-details .sd-sub-button { justify-self: start; min-height: 44px; }
+[data-page="menu"] .sd-sub-menu-details h3 { margin: 5px 0 0; }
+[data-page="menu"] .sd-sub-menu-featured { padding: 0; border: 0; color: var(--tone-chip-text); }
+[data-page="menu"] .sd-menu-course-summary { border-top: 1px solid var(--sd-editorial-rule); }
+[data-page="menu"] .sd-sub-field select { min-width: 0; font-size: 16px; }
+[data-page="menu"] #courses > a[data-placeholder-link="true"] { display: none; }
+[data-page^="course_"] .sd-sub-course-title { padding-block: 26px 24px; text-align: left; background: var(--sd-editorial-paper); }
+[data-page^="course_"] .sd-sub-course-title .sd-subornament { display: none; }
+[data-page^="course_"] .sd-sub-course-title h1 { margin: 7px 0 9px; }
+[data-page^="course_"] .sd-sub-course-title p { margin-inline: 0; }
+[data-page^="course_"] .sd-sub-course-title .sd-sub-price { margin-top: 15px; }
+[data-page^="course_"] .sd-sub-course-photo { margin-inline: 0; border: 0; border-radius: 0; }
+[data-page^="course_"] .sd-sub-course-photo img { display: block; width: 100%; max-height: 530px; object-fit: cover; object-position: center 55%; }
+
+/* Occasion selection reads as a visual directory; detail pages lead with the room. */
+[data-page="occasions"] .sd-editorial-hero { min-height: clamp(292px, 84vw, 420px); }
+[data-page^="occasion_"] .sd-editorial-hero img,
+[data-page="occasions"] .sd-editorial-hero img { object-position: center 53%; }
+[data-page="occasions"] .sd-extra-occasion-list { gap: 0; }
+[data-page="occasions"] .sd-extra-occasion-card {
+  display: grid;
+  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  gap: 12px;
+  padding: 15px 0;
+  border: 0;
+  border-bottom: 1px solid var(--sd-editorial-rule);
+  border-radius: 0;
+  background: transparent;
+}
+[data-page="occasions"] .sd-extra-occasion-card.is-feature { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+[data-page="occasions"] .sd-extra-occasion-photo {
+  align-self: start;
+  aspect-ratio: 4 / 5;
+  min-height: 0;
+  background: var(--tone-chip-bg);
+}
+[data-page="occasions"] .is-feature .sd-extra-occasion-photo { aspect-ratio: 16 / 10; }
+[data-page="occasions"] .sd-extra-occasion-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+[data-page="occasions"] .sd-extra-occasion-info { padding: 0; }
+[data-page="occasions"] .sd-extra-occasion-info h3 { margin: 4px 0; font-size: clamp(17px, 5vw, 23px); }
+[data-page="occasions"] .sd-extra-occasion-info p { margin-bottom: 6px; font-size: 12px; line-height: 1.6; }
+[data-page="occasions"] .sd-extra-occasion-info .sd-sub-pills { display: none; }
+[data-page="occasions"] .sd-sub-arrow-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+[data-page^="occasion_"] .sd-extra-detail-intro { padding-inline: 0; border: 0; background: transparent; }
+[data-page^="occasion_"] .sd-extra-photo-grid { grid-template-columns: 3fr 2fr; gap: 6px; }
+[data-page^="occasion_"] .sd-extra-photo-grid img { display: block; width: 100%; height: clamp(145px, 51vw, 250px); object-fit: cover; object-position: center 55%; }
+[data-page^="occasion_"] .sd-extra-budget input { font-size: 16px; }
+
+[data-page="about"] .sd-editorial-hero { min-height: clamp(380px, 108vw, 510px); }
+[data-page="about"] .sd-editorial-hero img { object-position: center 49%; }
+[data-page="about"] .sd-editorial-hero .sd-subornament { display: none; }
+[data-page="about"] #story { background: var(--sd-editorial-paper); }
+[data-page="about"] #story .sd-sub-image { border-radius: 0; }
+[data-page="about"] #story .sd-sub-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+[data-page="about"] .sd-sub-story-copy { padding: 17px 0 2px; }
+[data-page="about"] .sd-sub-story-copy .sd-sub-h3 { font-size: clamp(22px, 6vw, 30px); }
+[data-page="about"] .sd-sub-chef { align-items: center; }
+[data-page="about"] .sd-sub-ribbon { border: 0; border-block: 1px solid var(--sd-editorial-rule); border-radius: 0; background: transparent; }
+[data-page="about"] .sd-sub-ribbon-visual { background: transparent; border: 0; }
+[data-page="about"] .sd-sub-ribbon-visual img { width: 66px; height: 66px; object-fit: contain; }
+[data-page="about"] .sd-sub-space-view { border-radius: 0; }
+[data-page="about"] .sd-sub-space-tabs button { min-height: 44px; }
+[data-page="about"] .sd-sub-news-main { border: 0; border-block: 1px solid var(--sd-editorial-rule); border-radius: 0; background: transparent; }
+[data-page="about"] .sd-sub-news-copy { padding-inline: 0; }
+[data-page="about"] .sd-sub-news-copy button { min-height: 44px; }
+[data-page="about"] a[data-url-key="proposal_pdf"][data-placeholder-link="true"] { display: none; }
+
+[data-page="reviews"] .sd-review-editorial-hero { background: var(--sd-editorial-paper); }
+[data-page="reviews"] .sd-review-editorial-hero > div { padding: 35px var(--sd-gutter) 25px; }
+[data-page="reviews"] .sd-review-editorial-hero h1 {
+  margin: 7px 0 10px;
+  font: 500 clamp(29px, 8.2vw, 41px)/1.35 var(--sd-editorial-serif);
+  letter-spacing: -.05em;
+}
+[data-page="reviews"] .sd-review-editorial-hero p { margin: 0 0 13px; color: var(--sd-sub); font-size: 13px; line-height: 1.7; }
+[data-page="reviews"] .sd-review-editorial-hero small {
+  display: inline-block;
+  padding: 4px 7px;
+  border: 1px solid var(--sd-editorial-rule);
+  color: var(--tone-chip-text);
+  font-size: 11px;
+}
+[data-page="reviews"] .sd-review-editorial-hero img { display: block; width: 100%; height: clamp(180px, 58vw, 300px); object-fit: cover; object-position: center 53%; }
+[data-page="reviews"] :is(.sd-extra-review-card, .sd-extra-review-guide) { border: 0; border-radius: 0; background: transparent; }
+[data-page="reviews"] .sd-extra-review-card { border-bottom: 1px solid var(--sd-editorial-rule); }
+[data-page="reviews"] .sd-extra-review-card-photo img { object-position: center 55%; }
+[data-page="reviews"] .sd-extra-review-card-content { padding: 13px 0 17px; }
+[data-page="reviews"] .sd-extra-review-featured { gap: 19px; }
+[data-page="reviews"] .sd-extra-review-featured .sd-extra-review-card:not(:first-child),
+[data-page="reviews"] .sd-extra-review-results .sd-extra-review-card {
+  display: grid;
+  grid-template-columns: minmax(0, 37%) minmax(0, 1fr);
+  gap: 11px;
+}
+[data-page="reviews"] :is(.sd-extra-review-featured .sd-extra-review-card:not(:first-child), .sd-extra-review-results) .sd-extra-review-card-photo { aspect-ratio: 4 / 5; align-self: start; }
+[data-page="reviews"] :is(.sd-extra-review-featured .sd-extra-review-card:not(:first-child), .sd-extra-review-results) .sd-extra-review-card-content { padding-top: 0; }
+[data-page="reviews"] .sd-extra-review-card-top { flex-wrap: wrap; gap: 2px 5px; }
+[data-page="reviews"] .sd-extra-review-card-photo > span { top: 0; left: 0; padding: 4px 6px; }
+[data-page="reviews"] .sd-extra-review-filters { border-radius: 0; background: var(--sd-editorial-paper); }
+[data-page="reviews"] .sd-extra-review-filters select { width: 100%; min-width: 0; font-size: 16px; }
+[data-page="review_detail"] .sd-extra-review-detail h1 { font-size: clamp(28px, 8vw, 39px); }
+[data-page="review_detail"] .sd-extra-detail-photo { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0; }
+[data-page="review_detail"] .sd-extra-detail-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+[data-page="review_detail"] .sd-extra-detail-meta { background: none; border-radius: 0; }
+
+/* Maintain readable captions on photography and keep headings on one grid. */
+.sd-subpage .sd-editorial-hero::before {
+  background: linear-gradient(180deg, transparent 12%, rgb(35 23 15 / 29%) 50%, rgb(35 23 15 / 88%) 100%);
+}
+.sd-subpage .sd-editorial-hero .sd-sub-kicker { color: var(--tone-button-text); }
+.sd-subpage .sd-editorial-hero .sd-subornament { display: none; }
+.sd-subpage .sd-sub-heading .sd-kicker { text-align: left; }
+.sd-subpage #sdMain :is(.sd-sub-button, .sd-sub-arrow-link):focus-visible,
+.sd-subpage .sd-subanchors a:focus-visible { outline-offset: -3px; }
+
+/* Keep the live contact action in the sticky bar when online links are empty. */
+.sd-subpage .sd-bottom-cta a[data-placeholder-link="true"] { display: none !important; }
+.sd-subpage .sd-bottom-cta:has(a[data-placeholder-link="true"]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.sd-subpage .sd-bottom-cta:has(.js-reservation-url[data-placeholder-link="true"]):has(.js-kakao-url[data-placeholder-link="true"]) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
