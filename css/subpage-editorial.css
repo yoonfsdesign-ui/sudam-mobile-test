@@ -66,3 +66,37 @@
 [data-page^="course_"] .sd-sub-course-title .sd-sub-price { margin-top: 15px; }
 [data-page^="course_"] .sd-sub-course-photo { margin-inline: 0; border: 0; border-radius: 0; }
 [data-page^="course_"] .sd-sub-course-photo img { display: block; width: 100%; max-height: 530px; object-fit: cover; object-position: center 55%; }
+
+/* Occasion selection reads as a visual directory; detail pages lead with the room. */
+[data-page="occasions"] .sd-editorial-hero { min-height: clamp(292px, 84vw, 420px); }
+[data-page^="occasion_"] .sd-editorial-hero img,
+[data-page="occasions"] .sd-editorial-hero img { object-position: center 53%; }
+[data-page="occasions"] .sd-extra-occasion-list { gap: 0; }
+[data-page="occasions"] .sd-extra-occasion-card {
+  display: grid;
+  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  gap: 12px;
+  padding: 15px 0;
+  border: 0;
+  border-bottom: 1px solid var(--sd-editorial-rule);
+  border-radius: 0;
+  background: transparent;
+}
+[data-page="occasions"] .sd-extra-occasion-card.is-feature { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+[data-page="occasions"] .sd-extra-occasion-photo {
+  align-self: start;
+  aspect-ratio: 4 / 5;
+  min-height: 0;
+  background: var(--tone-chip-bg);
+}
+[data-page="occasions"] .is-feature .sd-extra-occasion-photo { aspect-ratio: 16 / 10; }
+[data-page="occasions"] .sd-extra-occasion-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+[data-page="occasions"] .sd-extra-occasion-info { padding: 0; }
+[data-page="occasions"] .sd-extra-occasion-info h3 { margin: 4px 0; font-size: clamp(17px, 5vw, 23px); }
+[data-page="occasions"] .sd-extra-occasion-info p { margin-bottom: 6px; font-size: 12px; line-height: 1.6; }
+[data-page="occasions"] .sd-extra-occasion-info .sd-sub-pills { display: none; }
+[data-page="occasions"] .sd-sub-arrow-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+[data-page^="occasion_"] .sd-extra-detail-intro { padding-inline: 0; border: 0; background: transparent; }
+[data-page^="occasion_"] .sd-extra-photo-grid { grid-template-columns: 3fr 2fr; gap: 6px; }
+[data-page^="occasion_"] .sd-extra-photo-grid img { display: block; width: 100%; height: clamp(145px, 51vw, 250px); object-fit: cover; object-position: center 55%; }
+[data-page^="occasion_"] .sd-extra-budget input { font-size: 16px; }
