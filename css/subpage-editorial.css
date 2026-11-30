@@ -1,0 +1,68 @@
+/* Imported by the redesigned subpages only. */
+.sd-subpage {
+  --sd-editorial-paper: var(--tone-card);
+  --sd-editorial-ink: var(--tone-control-text);
+  --sd-editorial-rule: var(--tone-card-border);
+  --sd-editorial-serif: "Noto Serif KR", serif;
+}
+
+.sd-subpage .sd-editorial-hero {
+  min-height: clamp(325px, 95vw, 470px);
+  align-items: end;
+  justify-content: start;
+  padding: 30px var(--sd-gutter);
+  text-align: left;
+}
+.sd-subpage .sd-editorial-hero img { filter: none; }
+.sd-subpage .sd-editorial-hero::before {
+  background: linear-gradient(180deg, transparent 16%, rgb(35 23 15 / 86%) 100%);
+}
+.sd-subpage .sd-editorial-hero .sd-sub-kicker { margin-bottom: 8px; }
+.sd-subpage .sd-editorial-hero h1 { margin: 0 0 9px; line-height: 1.26; }
+.sd-subpage .sd-editorial-hero p { margin: 0; }
+.sd-subpage .sd-editorial-hero > div { min-width: 0; }
+
+.sd-subpage .sd-sub-section { padding-block: clamp(44px, 13vw, 70px); }
+.sd-subpage .sd-sub-heading { text-align: left; margin-bottom: 23px; }
+.sd-subpage .sd-sub-heading .sd-kicker { margin-bottom: 8px; }
+.sd-subpage .sd-sub-heading h2 {
+  font-family: var(--sd-editorial-serif);
+  font-size: clamp(24px, 7.4vw, 34px);
+  line-height: 1.38;
+}
+.sd-subpage .sd-sub-heading > p { margin-inline: 0; }
+.sd-subpage .sd-sub-heading .sd-subornament { display: none; }
+
+[data-page="menu"] .sd-editorial-hero img { object-position: center 66%; }
+[data-page="menu"] #courses { background: var(--sd-editorial-paper); }
+[data-page="menu"] #comparison { background: var(--tone-page); }
+[data-page="menu"] .sd-sub-menu-card {
+  margin-bottom: 26px;
+  border: 0;
+  border-bottom: 1px solid var(--sd-editorial-rule);
+  border-radius: 0;
+  background: transparent;
+}
+[data-page="menu"] .sd-sub-menu-card a > img { display: block; aspect-ratio: 5 / 4; object-position: center 56%; }
+[data-page="menu"] .sd-sub-menu-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 8px;
+  padding: 13px 0 18px;
+}
+[data-page="menu"] .sd-sub-menu-details .sd-sub-price { justify-self: end; margin: 0; font-size: 15px; }
+[data-page="menu"] .sd-sub-menu-details :is(.sd-sub-copy, .sd-sub-pills, .sd-sub-button) { grid-column: 1 / -1; margin: 0; }
+[data-page="menu"] .sd-sub-menu-details .sd-sub-button { justify-self: start; min-height: 44px; }
+[data-page="menu"] .sd-sub-menu-details h3 { margin: 5px 0 0; }
+[data-page="menu"] .sd-sub-menu-featured { padding: 0; border: 0; color: var(--tone-chip-text); }
+[data-page="menu"] .sd-menu-course-summary { border-top: 1px solid var(--sd-editorial-rule); }
+[data-page="menu"] .sd-sub-field select { min-width: 0; font-size: 16px; }
+[data-page="menu"] #courses > a[data-placeholder-link="true"] { display: none; }
+[data-page^="course_"] .sd-sub-course-title { padding-block: 26px 24px; text-align: left; background: var(--sd-editorial-paper); }
+[data-page^="course_"] .sd-sub-course-title .sd-subornament { display: none; }
+[data-page^="course_"] .sd-sub-course-title h1 { margin: 7px 0 9px; }
+[data-page^="course_"] .sd-sub-course-title p { margin-inline: 0; }
+[data-page^="course_"] .sd-sub-course-title .sd-sub-price { margin-top: 15px; }
+[data-page^="course_"] .sd-sub-course-photo { margin-inline: 0; border: 0; border-radius: 0; }
+[data-page^="course_"] .sd-sub-course-photo img { display: block; width: 100%; max-height: 530px; object-fit: cover; object-position: center 55%; }
