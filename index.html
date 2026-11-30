@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="./css/polish-v5.42.css?v=20261126-542"/>
 <link rel="stylesheet" href="./css/polish-v5.43.css?v=20261127-552"/>
 <link rel="stylesheet" href="./css/home-language.css?v=20261130-1"/>
-<link rel="stylesheet" href="./css/site-drawer.css?v=20261130-1"/>
+<link rel="stylesheet" href="./css/site-drawer.css?v=20261130-2"/>
 </head>
 <body>
 <a class="sd-skip" href="#sdMain">본문 바로가기</a>
@@ -64,14 +64,16 @@
 <div aria-hidden="true" class="sd-dim"></div>
 <aside aria-labelledby="sdDrawerTitle" aria-modal="true" class="sd-drawer" id="sdSiteDrawer" role="dialog" inert>
   <div class="sd-drawer-head">
-    <a class="sd-drawer-brand" aria-label="수담한정식 홈" href="./"><img alt="수담한정식" src="./images/logo-header-horizontal.png"/></a>
-    <button aria-label="메뉴 닫기" class="sd-close" data-sd-menu-close="" type="button"></button>
+    <div class="sd-drawer-masthead">
+      <a class="sd-drawer-brand" aria-label="수담한정식 홈" href="./"><img alt="수담한정식" src="./images/logo-header-horizontal.png"/></a>
+      <button aria-label="메뉴 닫기" class="sd-close" data-sd-menu-close="" type="button"></button>
+    </div>
+    <h2 id="sdDrawerTitle">전체 메뉴</h2>
   </div>
   <div class="sd-drawer-scroll">
-    <h2 id="sdDrawerTitle">전체 메뉴</h2>
     <nav aria-label="주요 메뉴">
     <div class="sd-drawer-group">
-      <a class="sd-drawer-section" data-url-key="nav_sudam" href="./about/">수담<span class="sd-drawer-arrow" aria-hidden="true">↗</span></a>
+      <a class="sd-drawer-section" data-url-key="nav_sudam" href="./about/">수담</a>
       <details name="sd-drawer-sections">
         <summary aria-label="수담 하위 메뉴"><span aria-hidden="true"></span></summary>
         <ul>
@@ -83,7 +85,7 @@
       </details>
     </div>
     <div class="sd-drawer-group">
-      <a class="sd-drawer-section" data-url-key="nav_menu" href="./menu/">메뉴<span class="sd-drawer-arrow" aria-hidden="true">↗</span></a>
+      <a class="sd-drawer-section" data-url-key="nav_menu" href="./menu/">메뉴</a>
       <details name="sd-drawer-sections">
         <summary aria-label="메뉴 하위 메뉴"><span aria-hidden="true"></span></summary>
         <ul>
@@ -99,7 +101,7 @@
       </details>
     </div>
     <div class="sd-drawer-group">
-      <a class="sd-drawer-section" data-url-key="nav_meeting" href="./occasions/">모임<span class="sd-drawer-arrow" aria-hidden="true">↗</span></a>
+      <a class="sd-drawer-section" data-url-key="nav_meeting" href="./occasions/">모임</a>
       <details name="sd-drawer-sections">
         <summary aria-label="모임 하위 메뉴"><span aria-hidden="true"></span></summary>
         <ul>
@@ -114,7 +116,7 @@
       </details>
     </div>
     <div class="sd-drawer-group">
-      <a class="sd-drawer-section" data-url-key="nav_reviews" href="./reviews/">후기<span class="sd-drawer-arrow" aria-hidden="true">↗</span></a>
+      <a class="sd-drawer-section" data-url-key="nav_reviews" href="./reviews/">후기</a>
       <details name="sd-drawer-sections">
         <summary aria-label="후기 하위 메뉴"><span aria-hidden="true"></span></summary>
         <ul>
@@ -126,7 +128,7 @@
       </details>
     </div>
     <div class="sd-drawer-group">
-      <a class="sd-drawer-section" data-url-key="nav_reservation" href="./reservation/">예약<span class="sd-drawer-arrow" aria-hidden="true">↗</span></a>
+      <a class="sd-drawer-section" data-url-key="nav_reservation" href="./reservation/">예약</a>
       <details name="sd-drawer-sections">
         <summary aria-label="예약 하위 메뉴"><span aria-hidden="true"></span></summary>
         <ul>
