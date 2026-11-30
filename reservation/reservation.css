@@ -78,17 +78,9 @@
 .sd-reservation-online p { display: none; font-size: 12px; color: var(--sd-sub); margin: 4px 0 0; }
 .sd-reservation-online:not(:has(a:not([data-placeholder-link="true"]))) p { display: block; flex-basis: 100%; }
 
-[data-page="reservation"] :is(.sd-reservation-online, .sd-bottom-cta, .sd-drawer-cta) a[data-placeholder-link="true"],
-[data-page="reservation"] .sd-prototype-note { display: none !important; }
-
-[data-page="reservation"] .sd-bottom-cta:has(:is(.js-reservation-url, .js-kakao-url)[data-placeholder-link="true"]) {
-  grid-template-columns: 1fr 1fr !important;
+[data-page="reservation"] .sd-reservation-online a[data-placeholder-link="true"] {
+  display: none !important;
 }
-[data-page="reservation"] .sd-reservation-bottom-map { display: none; }
-[data-page="reservation"] .sd-bottom-cta:has(.js-reservation-url[data-placeholder-link="true"]):has(.js-kakao-url[data-placeholder-link="true"]) .sd-reservation-bottom-map {
-  display: flex;
-}
-[data-page="reservation"] .sd-bottom-cta .phone { background: var(--tone-bottom-emphasis); color: var(--tone-bottom-emphasis-text); }
 
 [data-page="reservation"] #booking { background: var(--tone-card); }
 .sd-reservation-booking { border-radius: 0; }
