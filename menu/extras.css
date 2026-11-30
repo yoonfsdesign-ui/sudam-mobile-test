@@ -1,0 +1,104 @@
+/* This stylesheet applies only to the additional menu sections. */
+#additional-menu {
+  --extras-line: var(--tone-card-border);
+  --extras-serif: "Noto Serif KR", serif;
+}
+
+.sd-extras-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--extras-line);
+}
+.sd-extras-nav a {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  color: var(--tone-control-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.sd-extras-nav a + a { border-inline-start: 1px solid var(--extras-line); }
+.sd-extras-nav a:is(:hover, :focus-visible) { background: var(--tone-chip-bg); }
+
+#beverage, .sd-extras-panel { scroll-margin-top: 158px; }
+.sd-extras-panel { margin-top: 37px; }
+.sd-extras-heading { margin-bottom: 14px; }
+.sd-extras-heading h2 {
+  margin: 4px 0 0;
+  font: 500 clamp(26px, 7.8vw, 34px)/1.4 var(--extras-serif);
+  letter-spacing: -.05em;
+}
+.sd-extras-heading p, .sd-extras-note {
+  margin: 6px 0 0;
+  color: var(--sd-sub);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.sd-extras-photo { margin: 0 0 14px; }
+.sd-extras-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 63%;
+}
+.sd-extras-photo figcaption {
+  margin-top: 6px;
+  color: var(--sd-sub);
+  font-size: 11px;
+  text-align: end;
+}
+
+.sd-extras-dishes,
+.sd-extras-group ul { margin: 0; padding: 0; list-style: none; }
+.sd-extras-dishes { border-top: 1px solid var(--extras-line); }
+.sd-extras-dishes li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--extras-line);
+  font: 500 15px/1.55 var(--extras-serif);
+  word-break: keep-all;
+}
+.sd-extras-note { margin-top: 11px; }
+
+.sd-extras-panel--wine {
+  padding: 16px var(--sd-gutter, 20px);
+  margin-inline: calc(-1 * var(--sd-gutter, 20px));
+  background: var(--tone-meeting-card);
+}
+.sd-extras-group { border-top: 1px solid var(--extras-line); }
+.sd-extras-group:last-child { border-bottom: 1px solid var(--extras-line); }
+.sd-extras-group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  gap: 9px;
+  padding-block: 8px;
+  color: var(--tone-control-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.sd-extras-group summary::-webkit-details-marker { display: none; }
+.sd-extras-group summary span {
+  width: 7px;
+  height: 7px;
+  margin-inline: 3px;
+  border-inline-end: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.sd-extras-group[open] summary span { transform: rotate(225deg); }
+.sd-extras-group ul { padding-bottom: 10px; }
+.sd-extras-group li { padding: 6px 0; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.sd-extras-group--wine summary { font: 500 20px/1.35 Georgia, serif; }
+.sd-extras-group--wine li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+  border-top: 1px solid var(--extras-line);
+}
+.sd-extras-group--wine small { color: var(--sd-sub); font-size: 11px; }
