@@ -1,3 +1,33 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>페이지를 찾을 수 없습니다</title><style>body{font-family:Arial,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f4ece4;color:#2e241c}.box{text-align:center;padding:32px}.box a{color:#4c3520}</style><link rel="stylesheet" href="./css/polish-v5.9.css?v=20261022-59" /><link rel="stylesheet" href="./css/polish-v5.11.css?v=20261022-511" /><link rel="stylesheet" href="./css/polish-v5.12.css?v=20261022-512" /><link rel="stylesheet" href="./css/polish-v5.13.css?v=20261022-513" /><link rel="stylesheet" href="./css/polish-v5.14.css?v=20261022-514" /><link rel="stylesheet" href="./css/polish-v5.18.css?v=20261023-518" /><link rel="stylesheet" href="./css/polish-v5.19.css?v=20261023-519" /><link rel="stylesheet" href="./css/polish-v5.20.css?v=20261023-520" /><link rel="stylesheet" href="./css/polish-v5.21.css?v=20261023-521" /><link rel="stylesheet" href="./css/polish-v5.22.css?v=20261023-522" />
-</head><body><div class="box"><h1>페이지를 찾을 수 없습니다.</h1><p>가안 메인 페이지로 돌아가 주세요.</p><a href="./">메인으로 돌아가기</a></div></body></html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2e1f12">
+<title>페이지를 찾을 수 없습니다 | 수담한정식</title>
+<style>
+  * { box-sizing: border-box; }
+  body { display: grid; place-items: center; margin: 0; min-height: 100vh; min-height: 100svh; padding: 24px; font-family: system-ui, sans-serif; background: #fbf7f1; color: #382a21; }
+  main { width: min(100%, 390px); border-block: 1px solid #c6b49d; padding-block: 32px; }
+  small { color: #75583d; font-size: 12px; letter-spacing: .08em; }
+  h1 { font-family: "Noto Serif KR", "Batang", serif; font-size: clamp(24px, 7vw, 33px); line-height: 1.4; word-break: keep-all; margin: 10px 0; }
+  p { color: #5f5045; line-height: 1.65; margin: 0 0 20px; font-size: 14px; }
+  a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding-inline: 15px; background: #493226; color: #fff; text-decoration: none; font-size: 14px; }
+  a:active { background: #624637; }
+  a:focus-visible { outline: 2px solid #493226; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <small>수담한정식</small>
+  <h1>페이지를 찾을 수 없습니다.</h1>
+  <p>홈에서 메뉴, 모임 및 예약 안내를 다시 찾아보세요.</p>
+  <a id="sdHomeLink" href="/sudam-mobile-test/">수담한정식 홈으로 →</a>
+</main>
+<script>
+  if (!location.pathname.startsWith('/sudam-mobile-test/')) {
+    document.getElementById('sdHomeLink').href = '/';
+  }
+</script>
+</body>
+</html>

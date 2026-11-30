@@ -3,21 +3,71 @@
  'use strict';
  const $=(s,c=document)=>c.querySelector(s);
  const $$=(s,c=document)=>Array.from(c.querySelectorAll(s));
- const toast=$('.sd-toast'); let timer;
- const notify=msg=>{if(!toast)return;toast.textContent=msg;toast.classList.add('is-show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('is-show'),3200)};
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 
- // Section navigation: scroll positions account for the sticky main header + tab bar.
- const anchors=$$('.sd-subanchors a');
- if(anchors.length && 'IntersectionObserver' in window){
-   const targets=anchors.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-   const observer=new IntersectionObserver(entries=>{
-     const visibles=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
-     if(visibles[0]) anchors.forEach(a=>a.classList.toggle('is-active',a.hash==='#'+visibles[0].target.id));
-   },{rootMargin:'-162px 0px -56% 0px',threshold:0});
-   targets.forEach(s=>observer.observe(s));
+ // Use measured sticky heights for both scrolling and section tracking.
+ const anchorNav=$('.sd-subanchors');
+ if(anchorNav){
+   const header=$('.sd-header-wrap');
+   const sections=$$('a[href^="#"]',anchorNav).map(link=>({
+     link, section:document.getElementById(link.hash.slice(1))
+   })).filter(entry=>entry.section);
+   let headerHeight=0, navHeight=0, scheduled=false;
+   function updateSection(){
+     scheduled=false;
+     const line=headerHeight+navHeight+18;
+     let active=sections[0];
+     for(const entry of sections){
+       if(entry.section.getBoundingClientRect().top<=line) active=entry;
+     }
+     sections.forEach(entry=>{
+       const current=entry===active;
+       entry.link.classList.toggle('is-active',current);
+       if(current) entry.link.setAttribute('aria-current','location');
+       else entry.link.removeAttribute('aria-current');
+     });
+   }
+   function measure(){
+     headerHeight=header?.offsetHeight||0;
+     navHeight=anchorNav.offsetHeight;
+     document.body.style.setProperty('--sd-sub-header-height',headerHeight+'px');
+     document.body.style.setProperty('--sd-sub-anchor-offset',headerHeight+navHeight+12+'px');
+     updateSection();
+   }
+   measure();
+   if('ResizeObserver' in window){
+     const resize=new ResizeObserver(measure);
+     if(header) resize.observe(header);
+     resize.observe(anchorNav);
+   }
+   window.addEventListener('scroll',()=>{
+     if(scheduled)return;
+     scheduled=true;
+     requestAnimationFrame(updateSection);
+   },{passive:true});
+   // A deep link may be resolved before the first header measurement.
+   window.addEventListener('pageshow',event=>{
+     if(event.persisted)return;
+     const section=document.getElementById(location.hash.slice(1));
+     if(section?.closest('#sdMain')) section.scrollIntoView();
+   });
  }
 
- // Accessible modal used by provisional news and space-image zoom.
+ const revealSections=$$('[data-sub-reveal]');
+ if(revealSections.length && 'IntersectionObserver' in window && !motion.matches){
+   const observer=new IntersectionObserver(entries=>{
+     for(const entry of entries){
+       if(!entry.isIntersecting)continue;
+       if(!motion.matches) entry.target.animate([
+         {transform:'translateY(5px)',opacity:.82}, {transform:'none',opacity:1}
+       ],{duration:230,easing:'ease-out'});
+       observer.unobserve(entry.target);
+     }
+   },{threshold:.25});
+   revealSections.forEach(section=>observer.observe(section));
+ }
+
+ // Accessible photo dialog.
  const overlay=$('[data-sub-overlay]');
  const modalTitle=$('[data-sub-modal-title]');
  const modalBody=$('[data-sub-modal-body]');
@@ -52,22 +102,6 @@
    }
  });
 
- const news=[
-   {type:'NOTICE',title:'수담한정식 소식 안내',body:'실제 공지와 행사 내용이 등록되면 이 위치에 제목, 기간, 상세 내용과 관련 이미지를 표시합니다.'},
-   {type:'NEWS',title:'새로운 이야기 등록 준비 중',body:'게시 확정된 소식 자료를 전달받으면 콘텐츠를 업데이트합니다.'},
-   {type:'EVENT',title:'행사 정보 등록 준비 중',body:'진행 중인 이벤트가 확인되면 행사 기간과 혜택을 안내합니다.'}
- ];
- $$('[data-news-index]').forEach(b=>b.addEventListener('click',()=>{
-   const item=news[Number(b.dataset.newsIndex)]||news[0];
-   openModal(item.title,`<span class="sd-sub-small-label">${item.type}</span><p>${item.body}</p><p class="sd-sub-muted">※ 현재 테스트용 안내 문구입니다. 실제 이벤트로 게시되지 않았습니다.</p>`);
- }));
- const moreNews=$('[data-news-expand]');
- moreNews?.addEventListener('click',()=>{
-   const hidden=$('[data-news-extra]');if(!hidden)return;
-   const expand=hidden.hidden;hidden.hidden=!expand;moreNews.setAttribute('aria-expanded',String(expand));
-   moreNews.innerHTML=expand?'소식 접기 <span aria-hidden="true">↑</span>':'소식 전체보기 <span aria-hidden="true">↗</span>';
- });
-
  // Gallery: filter categories, left/right navigation, swipe, full-image dialog.
  const gallery=$('[data-gallery]');
  if(gallery){
@@ -83,6 +117,8 @@
    const view=$('[data-gallery-zoom]',gallery);
    const photo=$('[data-gallery-photo]',gallery);
    const placeholder=$('[data-gallery-placeholder]',gallery);
+   const previous=$('[data-gallery-prev]',gallery);
+   const next=$('[data-gallery-next]',gallery);
    let category='전체',position=0;
    const visible=()=>rooms.filter(s=>category==='전체'||s.category===category);
    function render(){
@@ -95,27 +131,54 @@
      view.setAttribute('aria-disabled',String(!item.file));
      view.setAttribute('aria-label',item.file ? item.title+' 이미지 크게 보기' : item.title+' 이미지 영역');
      if(item.file){
-       photo.src=assetsPrefix+item.file;
+       const source=assetsPrefix+item.file;
+       if(photo.getAttribute('src')!==source){
+         photo.src=source;
+         if(!motion.matches) photo.animate([{opacity:.77},{opacity:1}],{duration:180});
+       }
        photo.alt=item.title;
      }
      $('[data-gallery-title]',gallery).textContent=item.title;
      $('[data-gallery-desc]',gallery).textContent=item.desc;
      $('[data-gallery-count]',gallery).textContent=`${String(position+1).padStart(2,'0')} / ${String(list.length).padStart(2,'0')}`;
+     previous.disabled=next.disabled=list.length<2;
      $('[data-gallery-dots]',gallery).innerHTML=list.map((s,i)=>`<span class="${i===position?'on':''}"></span>`).join('');
      filters.forEach(f=>{const active=f.dataset.galleryFilter===category;f.classList.toggle('is-active',active);f.setAttribute('aria-pressed',String(active))});
    }
    filters.forEach(f=>f.addEventListener('click',()=>{category=f.dataset.galleryFilter;position=0;render()}));
-   $('[data-gallery-prev]',gallery)?.addEventListener('click',()=>{position--;render()});
-   $('[data-gallery-next]',gallery)?.addEventListener('click',()=>{position++;render()});
+   function move(step){
+     if(visible().length<2)return;
+     position+=step;
+     render();
+   }
+   previous.addEventListener('click',()=>move(-1));
+   next.addEventListener('click',()=>move(1));
+   gallery.addEventListener('keydown',event=>{
+     if(![view,previous,next].includes(event.target) || visible().length<2)return;
+     if(event.key!=='ArrowLeft' && event.key!=='ArrowRight')return;
+     event.preventDefault();
+     move(event.key==='ArrowLeft'?-1:1);
+   });
    view.addEventListener('click',()=>{
      const item=visible()[position];
      if(item.file)openModal(item.title,`<img src="${assetsPrefix+item.file}" alt="${item.title}" /><p>${item.title}</p>`,true);
    });
-   let x=null;
-   $('[data-gallery-zoom]',gallery)?.addEventListener('touchstart',e=>{x=e.touches[0]?.clientX},{passive:true});
-   $('[data-gallery-zoom]',gallery)?.addEventListener('touchend',e=>{
-     if(x==null)return; const dx=(e.changedTouches[0]?.clientX||x)-x;x=null;
-     if(Math.abs(dx)>45){position+=dx<0?1:-1;render();e.preventDefault()}
+   let touchStart;
+   view.addEventListener('touchstart',event=>{
+     touchStart=event.touches.length===1?event.touches[0]:null;
+   },{passive:true});
+   view.addEventListener('touchcancel',()=>{touchStart=null});
+   view.addEventListener('touchend',event=>{
+     const end=event.changedTouches[0];
+     if(touchStart && end && visible().length>1){
+       const dx=end.clientX-touchStart.clientX;
+       const dy=end.clientY-touchStart.clientY;
+       if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.3){
+         event.preventDefault();
+         move(dx<0?1:-1);
+       }
+     }
+     touchStart=null;
    },{passive:false});
    render();
  }

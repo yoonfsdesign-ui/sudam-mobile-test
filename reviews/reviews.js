@@ -106,6 +106,9 @@ function setupList(results) {
     }
     history.replaceState(null, '', url);
     update();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      results.animate([{ opacity: .78 }, { opacity: 1 }], { duration: 170, easing: 'ease-out' });
+    }
   }
 
   choices.forEach(button => button.addEventListener('click', () => {
@@ -139,8 +142,8 @@ function renderGallery(story) {
       ${story.photos.map((photo, index) => renderPhoto(photo, index === 0)).join('')}
     </div>
     ${multiple ? `<div class="sd-review-photo-controls">
-      <button type="button" data-photo-step="-1" aria-label="이전 사진" disabled>‹</button>
-      <button type="button" data-photo-step="1" aria-label="다음 사진">›</button>
+      <button type="button" data-photo-step="-1" aria-label="이전 사진" aria-disabled="true">‹</button>
+      <button type="button" data-photo-step="1" aria-label="다음 사진" aria-disabled="false">›</button>
       <span class="sd-review-photo-count" aria-live="polite">사진 01 / ${number(total)}</span>
     </div>` : ''}
   </div>`;
@@ -158,13 +161,14 @@ function bindGallery(gallery, length) {
     const index = Math.max(0, Math.min(length - 1, Math.round(rail.scrollLeft / rail.clientWidth)));
     if (index === current) return;
     current = index;
-    previous.disabled = current === 0;
-    next.disabled = current === length - 1;
+    previous.setAttribute('aria-disabled', String(current === 0));
+    next.setAttribute('aria-disabled', String(current === length - 1));
     count.textContent = `사진 ${number(current + 1)} / ${number(length)}`;
   }
 
   function move(step) {
-    const target = Math.max(0, Math.min(length - 1, current + step));
+    const target = current + step;
+    if (target < 0 || target >= length) return;
     rail.scrollTo({ left: target * rail.clientWidth });
   }
 
