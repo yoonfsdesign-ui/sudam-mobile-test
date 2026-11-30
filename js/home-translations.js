@@ -187,6 +187,31 @@ N 네이버 예약¦N Naver Booking¦N Naver 预约¦N NAVER予約
 1안 Balanced Premium¦Option 1 Balanced Premium¦方案1 均衡高端风¦案1 バランス・プレミアム
 2안 Visual Premium¦Option 2 Visual Premium¦方案2 视觉高端风¦案2 ビジュアル・プレミアム
 3안 Editorial Premium¦Option 3 Editorial Premium¦方案3 高端编辑风¦案3 エディトリアル・プレミアム
+수담 하위 메뉴¦Sudam submenu¦秀潭子菜单¦スダムのサブメニュー
+메뉴 하위 메뉴¦Menu submenu¦菜品子菜单¦お料理のサブメニュー
+모임 하위 메뉴¦Events submenu¦聚会子菜单¦お集まりのサブメニュー
+후기 하위 메뉴¦Reviews submenu¦评价子菜单¦口コミのサブメニュー
+예약 하위 메뉴¦Booking submenu¦预约子菜单¦ご予約のサブメニュー
+브랜드 이야기¦Our story¦品牌故事¦ブランドストーリー
+공간 안내¦Dining spaces¦用餐空间¦お部屋のご案内
+소식·이벤트¦News & events¦动态与活动¦お知らせ・イベント
+제휴 안내¦Partnerships¦合作指南¦提携のご案内
+선비상¦Seonbi Course¦Seonbi 套餐¦ソンビサン
+대감상¦Daegam Course¦Daegam 套餐¦テガムサン
+용왕상¦Yongwang Course¦Yongwang 套餐¦ヨンワンサン
+담정식 (평일 점심)¦Dam Set (weekday lunch)¦Dam 定食（工作日午餐）¦タム定食（平日ランチ）
+코스 비교¦Compare courses¦比较套餐¦コースを比較
+일품요리·와인·주류¦À la carte, wine & drinks¦单点菜品、葡萄酒与酒水¦一品料理・ワイン・お飲み物
+돌잔치·백일¦First birthdays & 100-day celebrations¦周岁宴与百日宴¦初誕生日・百日祝い
+비즈니스·VIP¦Business & VIP dining¦商务与贵宾宴请¦ビジネス・VIP会食
+학회·협회·기업¦Academic, association & corporate events¦学会、协会与企业活动¦学会・協会・企業の催し
+생신·가족 모임 후기¦Birthday & family gathering review¦寿宴与家庭聚会评价¦お誕生日・ご家族の集いの口コミ
+상견례 후기¦Family introduction review¦双方家长见面评价¦両家顔合わせの口コミ
+돌잔치 후기¦First birthday review¦周岁宴评价¦初誕生日祝いの口コミ
+단체 모임 후기¦Group gathering review¦团体聚会评价¦団体の集いの口コミ
+이메일 문의¦Email enquiries¦邮件咨询¦メールでのお問い合わせ
+모바일 초대장¦Mobile invitation¦手机邀请函¦モバイル招待状
+예약 안내¦Booking information¦预约指南¦ご予約のご案内
 페이지 최상단으로 이동¦Back to top¦返回顶部¦ページ最上部へ
 연결 URL 준비 중입니다.¦This link is not available yet.¦链接尚未开放。¦リンクは準備中です。
 주소가 복사되었습니다.¦Address copied.¦地址已复制。¦住所をコピーしました。

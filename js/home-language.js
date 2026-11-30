@@ -1,4 +1,4 @@
-import { translations } from './home-translations.js?v=20261130-1';
+import { translations } from './home-translations.js?v=20261130-2';
 
 const root = document.documentElement;
 const storageKey = 'sudam-home-language';
