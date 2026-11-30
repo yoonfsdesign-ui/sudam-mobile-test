@@ -119,3 +119,41 @@
 [data-page="about"] .sd-sub-news-copy { padding-inline: 0; }
 [data-page="about"] .sd-sub-news-copy button { min-height: 44px; }
 [data-page="about"] a[data-url-key="proposal_pdf"][data-placeholder-link="true"] { display: none; }
+
+[data-page="reviews"] .sd-review-editorial-hero { background: var(--sd-editorial-paper); }
+[data-page="reviews"] .sd-review-editorial-hero > div { padding: 35px var(--sd-gutter) 25px; }
+[data-page="reviews"] .sd-review-editorial-hero h1 {
+  margin: 7px 0 10px;
+  font: 500 clamp(29px, 8.2vw, 41px)/1.35 var(--sd-editorial-serif);
+  letter-spacing: -.05em;
+}
+[data-page="reviews"] .sd-review-editorial-hero p { margin: 0 0 13px; color: var(--sd-sub); font-size: 13px; line-height: 1.7; }
+[data-page="reviews"] .sd-review-editorial-hero small {
+  display: inline-block;
+  padding: 4px 7px;
+  border: 1px solid var(--sd-editorial-rule);
+  color: var(--tone-chip-text);
+  font-size: 11px;
+}
+[data-page="reviews"] .sd-review-editorial-hero img { display: block; width: 100%; height: clamp(180px, 58vw, 300px); object-fit: cover; object-position: center 53%; }
+[data-page="reviews"] :is(.sd-extra-review-card, .sd-extra-review-guide) { border: 0; border-radius: 0; background: transparent; }
+[data-page="reviews"] .sd-extra-review-card { border-bottom: 1px solid var(--sd-editorial-rule); }
+[data-page="reviews"] .sd-extra-review-card-photo img { object-position: center 55%; }
+[data-page="reviews"] .sd-extra-review-card-content { padding: 13px 0 17px; }
+[data-page="reviews"] .sd-extra-review-featured { gap: 19px; }
+[data-page="reviews"] .sd-extra-review-featured .sd-extra-review-card:not(:first-child),
+[data-page="reviews"] .sd-extra-review-results .sd-extra-review-card {
+  display: grid;
+  grid-template-columns: minmax(0, 37%) minmax(0, 1fr);
+  gap: 11px;
+}
+[data-page="reviews"] :is(.sd-extra-review-featured .sd-extra-review-card:not(:first-child), .sd-extra-review-results) .sd-extra-review-card-photo { aspect-ratio: 4 / 5; align-self: start; }
+[data-page="reviews"] :is(.sd-extra-review-featured .sd-extra-review-card:not(:first-child), .sd-extra-review-results) .sd-extra-review-card-content { padding-top: 0; }
+[data-page="reviews"] .sd-extra-review-card-top { flex-wrap: wrap; gap: 2px 5px; }
+[data-page="reviews"] .sd-extra-review-card-photo > span { top: 0; left: 0; padding: 4px 6px; }
+[data-page="reviews"] .sd-extra-review-filters { border-radius: 0; background: var(--sd-editorial-paper); }
+[data-page="reviews"] .sd-extra-review-filters select { width: 100%; min-width: 0; font-size: 16px; }
+[data-page="review_detail"] .sd-extra-review-detail h1 { font-size: clamp(28px, 8vw, 39px); }
+[data-page="review_detail"] .sd-extra-detail-photo { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0; }
+[data-page="review_detail"] .sd-extra-detail-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+[data-page="review_detail"] .sd-extra-detail-meta { background: none; border-radius: 0; }

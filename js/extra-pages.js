@@ -38,9 +38,18 @@
  {id:'r10',occasion:'group',size:17,course:'진연상',tags:['단체','프라이빗룸','음식'],title:'친목 모임을 위한 단체 좌석 확인',excerpt:'11~20명 조건에서 검색되는 모임 후기 유형 예시입니다.',body:'모임 유형과 인원 조건의 복합 검색을 확인하는 화면입니다. 실제 고객의 작성 내용은 포함되어 있지 않습니다.'}
  ];
  const reviewUrl=id=>urlRoot+'detail/?id='+encodeURIComponent(id);
- const reviewPhotoSlot='<div class="sd-image-slot">이미지 영역</div>';
- const makeReviewCard=(r,featured=false)=>`<article class="sd-extra-review-card"><a class="sd-extra-review-card-photo" href="${esc(reviewUrl(r.id))}">${reviewPhotoSlot}<span>시연용 샘플</span></a><div class="sd-extra-review-card-content"><div class="sd-extra-review-card-top"><span>${esc(eventTypes[r.occasion])}</span><small>${r.size}명 · ${esc(r.course)}</small></div><h3><a href="${esc(reviewUrl(r.id))}">${esc(r.title)}</a></h3><p>${esc(r.excerpt)}</p><div class="sd-sub-pills">${r.tags.map(t=>`<span class="sd-sub-chip">#${esc(t)}</span>`).join('')}</div><a class="sd-sub-arrow-link" href="${esc(reviewUrl(r.id))}">샘플 상세 보기 <span aria-hidden="true">↗</span></a></div></article>`;
- const recent=$('#sdLatestReviews');if(recent)recent.innerHTML=REVIEWS.slice(0,3).map(x=>makeReviewCard(x,true)).join('');
+ const reviewImages={
+   family:'birthday-celebration',formal:'formal-meeting',vip:'business-dinner',
+   group:'reunion-dinner',baby:'first-birthday',corporate:'corporate-banquet',
+   wedding:'wedding-banquet'
+ };
+ const reviewPhoto=r=>{
+   const root=document.body.dataset.reviewImageRoot;
+   const file=reviewImages[r.occasion];
+   return root&&file ? `<img src="${esc(root+file+'.webp')}" loading="lazy" width="1122" height="1402" alt="${esc(eventTypes[r.occasion])} 참고 이미지">` : '';
+ };
+ const makeReviewCard=r=>`<article class="sd-extra-review-card"><a class="sd-extra-review-card-photo" href="${esc(reviewUrl(r.id))}">${reviewPhoto(r)}<span>시연용 샘플</span></a><div class="sd-extra-review-card-content"><div class="sd-extra-review-card-top"><span>${esc(eventTypes[r.occasion])}</span><small>${r.size}명 · ${esc(r.course)}</small></div><h3><a href="${esc(reviewUrl(r.id))}">${esc(r.title)}</a></h3><p>${esc(r.excerpt)}</p><div class="sd-sub-pills">${r.tags.map(t=>`<span class="sd-sub-chip">#${esc(t)}</span>`).join('')}</div><a class="sd-sub-arrow-link" href="${esc(reviewUrl(r.id))}">샘플 상세 보기 <span aria-hidden="true">↗</span></a></div></article>`;
+ const recent=$('#sdLatestReviews');if(recent)recent.innerHTML=REVIEWS.slice(0,3).map(makeReviewCard).join('');
  const results=$('#sdAllReviews');
  if(results){
    const filters=$$('[data-review-filter]');const tags=$$('[data-review-tag]');const initial=new URLSearchParams(location.search).get('type');
@@ -67,7 +76,7 @@
    const id=new URLSearchParams(location.search).get('id');const r=REVIEWS.find(x=>x.id===id);
    if(!r){detail.innerHTML='<h1>후기를 찾을 수 없습니다.</h1><p class="sd-sub-copy">전체 후기에서 다른 콘텐츠를 선택해 주세요.</p><a class="sd-sub-button" href="'+esc(urlRoot)+'">전체 후기 보기 ↗</a>'}
    else{
-     detail.innerHTML=`<div class="sd-extra-demo-note">이 후기는 화면·기능 점검을 위해 작성한 가상 예시입니다. 실제 고객 후기나 평점을 나타내지 않습니다.</div><span class="sd-sub-eyebrow sd-extra-detail-kicker">${esc(eventTypes[r.occasion])} · SAMPLE REVIEW</span><h1>${esc(r.title)}</h1><div class="sd-sub-pills sd-extra-detail-tags">${r.tags.map(t=>`<span class="sd-sub-chip">#${esc(t)}</span>`).join('')}</div><div class="sd-extra-detail-photo">${reviewPhotoSlot}</div><div class="sd-extra-detail-meta"><div><span>모임 유형</span><strong>${esc(eventTypes[r.occasion])}</strong></div><div><span>방문 인원 (샘플)</span><strong>${r.size}명</strong></div><div><span>코스 메뉴</span><strong>${esc(r.course)}</strong></div><div><span>게시 유형</span><strong>시연용 샘플</strong></div></div><span class="sd-sub-eyebrow">REVIEW STORY</span><p class="sd-sub-copy">${esc(r.body)}</p><div class="sd-extra-related"><a href="${esc(cfg.nav_meeting+r.occasion+'/')}" class="sd-sub-button sd-sub-button--line">${esc(eventTypes[r.occasion])} 안내 보기 ↗</a><a href="${esc(cfg.nav_menu)}" class="sd-sub-button sd-sub-button--line">코스 메뉴 살펴보기 ↗</a><a href="${esc(cfg.nav_reservation)}" class="sd-sub-button">예약 상담 안내 ↗</a><a href="${esc(urlRoot)}" class="sd-sub-arrow-link">← 전체 후기로 돌아가기</a></div>`;
+     detail.innerHTML=`<div class="sd-extra-demo-note">시연용 예시입니다. 사진은 모임 분위기를 보여주는 참고 이미지이며, 본문은 가상 후기입니다.</div><span class="sd-sub-eyebrow sd-extra-detail-kicker">${esc(eventTypes[r.occasion])} · SAMPLE REVIEW</span><h1>${esc(r.title)}</h1><div class="sd-sub-pills sd-extra-detail-tags">${r.tags.map(t=>`<span class="sd-sub-chip">#${esc(t)}</span>`).join('')}</div><div class="sd-extra-detail-photo">${reviewPhoto(r)}</div><div class="sd-extra-detail-meta"><div><span>모임 유형</span><strong>${esc(eventTypes[r.occasion])}</strong></div><div><span>방문 인원 (샘플)</span><strong>${r.size}명</strong></div><div><span>코스 메뉴</span><strong>${esc(r.course)}</strong></div><div><span>게시 유형</span><strong>시연용 샘플</strong></div></div><span class="sd-sub-eyebrow">REVIEW STORY</span><p class="sd-sub-copy">${esc(r.body)}</p><div class="sd-extra-related"><a href="${esc(cfg.nav_meeting+r.occasion+'/')}" class="sd-sub-button sd-sub-button--line">${esc(eventTypes[r.occasion])} 안내 보기 ↗</a><a href="${esc(cfg.nav_menu)}" class="sd-sub-button sd-sub-button--line">코스 메뉴 살펴보기 ↗</a><a href="${esc(cfg.nav_reservation)}" class="sd-sub-button">예약 상담 안내 ↗</a><a href="${esc(urlRoot)}" class="sd-sub-arrow-link">← 전체 후기로 돌아가기</a></div>`;
    }
  }
 
