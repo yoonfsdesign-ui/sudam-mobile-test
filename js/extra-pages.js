@@ -4,7 +4,6 @@
  const $=(s,root=document)=>root.querySelector(s);
  const $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
  const cfg=window.SUDAM_CONFIG?.urls||{};
- const urlRoot=cfg.nav_reviews||'../reviews/';
  const msgEl=$('.sd-toast');let msgTimer;
  const msg=(s)=>{if(msgEl){msgEl.textContent=s;msgEl.classList.add('is-show');clearTimeout(msgTimer);msgTimer=setTimeout(()=>msgEl.classList.remove('is-show'),3400)}};
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -23,62 +22,6 @@
    const update=()=>{const n=Math.floor(Number(input.value));out.textContent=unit&&n>=1&&n<=999?'약 '+num(unit*n)+'원':unit?'1~999명 범위로 입력해 주세요':'코스 가격 확인 후 계산 가능'};
    input.addEventListener('input',update);update();
  });
-
- // Review catalogue is demonstrative only: do NOT relabel as real testimonials.
- const REVIEWS=[
- {id:'r01',occasion:'family',size:8,course:'진연상',tags:['가족모임','생신','프라이빗룸'],title:'부모님 생신에 어울리는 식사 분위기',excerpt:'조용한 독립 공간과 한정식 상차림을 중심으로 가족모임 후기를 구성하는 예시입니다.',body:'부모님 생신을 위한 모임이 어떤 분위기인지 미리 살펴볼 수 있도록 만든 샘플 콘텐츠입니다. 실제 후기가 연결되면 고객이 방문한 인원, 선택한 메뉴, 사용한 공간과 방문 경험을 이곳에 표시합니다.'},
- {id:'r02',occasion:'formal',size:6,course:'진연상',tags:['상견례','프라이빗룸','분위기'],title:'차분한 상견례 공간을 살펴보는 후기',excerpt:'양가가 함께하는 자리에서 공간과 좌석 구성을 확인하는 후기 화면 예시입니다.',body:'상견례처럼 중요한 만남에서는 식사 경험뿐 아니라 프라이빗룸의 분위기가 중요한 정보입니다. 실제 이용 후기가 확보되면 이 부분을 고객의 원문으로 교체합니다.'},
- {id:'r03',occasion:'vip',size:4,course:'수라상',tags:['비즈니스','음식','프라이빗룸'],title:'비즈니스 자리와 프리미엄 코스',excerpt:'조용한 비즈니스 만남에서 메뉴 선택을 고려하는 고객을 위한 샘플입니다.',body:'비즈니스 모임에 관한 후기 상세화면의 문단, 사진, 관련 코스 및 예약 이동을 보여주는 테스트용 문구입니다.'},
- {id:'r04',occasion:'group',size:24,course:'대감상',tags:['단체','분위기','음식'],title:'여러 명이 함께하는 단체모임',excerpt:'인원이 많을 때 공간의 구성과 행사 동선을 확인하는 후기 화면 예시입니다.',body:'단체 고객이 필요로 하는 룸 수용 인원과 행사 진행 경험을 한눈에 살펴보는 용도로 구성한 더미 콘텐츠입니다.'},
- {id:'r05',occasion:'baby',size:12,course:'진연상',tags:['가족모임','분위기','프라이빗룸'],title:'온 가족이 함께하는 백일 기념 식사',excerpt:'어른과 아이가 함께하는 특별한 기념일에 필요한 정보를 보여주는 샘플입니다.',body:'백일 및 돌잔치 관련 후기 구성 예시입니다. 촬영, 소품, 공간 관련 정보는 실제 제공 여부 확인 후 업데이트해야 합니다.'},
- {id:'r06',occasion:'corporate',size:36,course:'수라상',tags:['단체','비즈니스','분위기'],title:'공식 교류 행사를 위한 공간 이야기',excerpt:'학회·협회·기업 모임을 준비하는 담당자가 참고할 수 있는 후기 유형 예시입니다.',body:'기업행사와 공식 단체모임 후기가 게시될 경우 예시로 보여주는 텍스트입니다. 실제 기업명 또는 고객 발언을 꾸며 작성한 자료가 아닙니다.'},
- {id:'r07',occasion:'family',size:3,course:'대감상',tags:['가족모임','음식','분위기'],title:'세 명이 함께하는 작은 가족 식사',excerpt:'소규모 식사 예약 고객을 위한 메뉴·공간 정보 노출 예시입니다.',body:'모임 인원 필터가 2~4명인 경우 검색되도록 구성한 테스트용 후기 상세입니다.'},
- {id:'r08',occasion:'wedding',size:58,course:'수라상',tags:['단체','분위기','프라이빗룸'],title:'소규모 웨딩의 분위기를 상상하는 공간',excerpt:'웨딩 유형 필터와 행사 안내 연결을 검토하기 위한 더미 사례입니다.',body:'웨딩 서비스 제공 여부나 실제 진행 사례를 의미하지 않습니다. 해당 모임 유형의 후기가 확보된 이후 실제 운영 사례로만 교체해야 합니다.'},
- {id:'r09',occasion:'formal',size:5,course:'수라상',tags:['상견례','음식','분위기'],title:'격식 있는 한 상과 조용한 자리',excerpt:'상견례에 적합한 코스를 비교해 보는 고객 관점의 샘플입니다.',body:'이용 코스와 모임 유형을 함께 검색할 수 있는 인터페이스를 시험하기 위한 문구입니다.'},
- {id:'r10',occasion:'group',size:17,course:'진연상',tags:['단체','프라이빗룸','음식'],title:'친목 모임을 위한 단체 좌석 확인',excerpt:'11~20명 조건에서 검색되는 모임 후기 유형 예시입니다.',body:'모임 유형과 인원 조건의 복합 검색을 확인하는 화면입니다. 실제 고객의 작성 내용은 포함되어 있지 않습니다.'}
- ];
- const reviewUrl=id=>urlRoot+'detail/?id='+encodeURIComponent(id);
- const reviewImages={
-   family:'birthday-celebration',formal:'formal-meeting',vip:'business-dinner',
-   group:'reunion-dinner',baby:'first-birthday',corporate:'corporate-banquet',
-   wedding:'wedding-banquet'
- };
- const reviewPhoto=r=>{
-   const root=document.body.dataset.reviewImageRoot;
-   const file=reviewImages[r.occasion];
-   return root&&file ? `<img src="${esc(root+file+'.webp')}" loading="lazy" width="1122" height="1402" alt="${esc(eventTypes[r.occasion])} 참고 이미지">` : '';
- };
- const makeReviewCard=r=>`<article class="sd-extra-review-card"><a class="sd-extra-review-card-photo" href="${esc(reviewUrl(r.id))}">${reviewPhoto(r)}<span>시연용 샘플</span></a><div class="sd-extra-review-card-content"><div class="sd-extra-review-card-top"><span>${esc(eventTypes[r.occasion])}</span><small>${r.size}명 · ${esc(r.course)}</small></div><h3><a href="${esc(reviewUrl(r.id))}">${esc(r.title)}</a></h3><p>${esc(r.excerpt)}</p><div class="sd-sub-pills">${r.tags.map(t=>`<span class="sd-sub-chip">#${esc(t)}</span>`).join('')}</div><a class="sd-sub-arrow-link" href="${esc(reviewUrl(r.id))}">샘플 상세 보기 <span aria-hidden="true">↗</span></a></div></article>`;
- const recent=$('#sdLatestReviews');if(recent)recent.innerHTML=REVIEWS.slice(0,3).map(makeReviewCard).join('');
- const results=$('#sdAllReviews');
- if(results){
-   const filters=$$('[data-review-filter]');const tags=$$('[data-review-tag]');const initial=new URLSearchParams(location.search).get('type');
-   const type=$('[data-review-filter="occasion"]');if(type&&eventTypes[initial])type.value=initial;
-   let limit=6;
-   const inSize=(n,v)=>v==='all'||(v==='2-4'&&n>=2&&n<=4)||(v==='5-10'&&n>=5&&n<=10)||(v==='11-20'&&n>=11&&n<=20)||(v==='21-50'&&n>=21&&n<=50)||(v==='51+'&&n>=51);
-   const show=()=>{
-     const val=name=>$(`[data-review-filter="${name}"]`)?.value||'all';
-     const selected=tags.filter(x=>x.checked).map(x=>x.value);
-     const list=REVIEWS.filter(r=>inSize(r.size,val('size'))&&(val('course')==='all'||r.course===val('course'))&&(val('occasion')==='all'||r.occasion===val('occasion'))&&selected.every(t=>r.tags.includes(t)));
-     if(val('sort')==='size')list.sort((a,b)=>b.size-a.size);
-     $('[data-review-count]').textContent='검색 결과 '+list.length+'건';
-     results.innerHTML=list.slice(0,limit).map(x=>makeReviewCard(x)).join('');
-     $('[data-review-more]').hidden=list.length<=limit;
-     $('[data-review-empty]').hidden=list.length!==0;
-   };
-   filters.forEach(x=>x.addEventListener('change',()=>{limit=6;show()}));
-   tags.forEach(x=>x.addEventListener('change',()=>{limit=6;show()}));
-   $$('[data-review-reset]').forEach(x=>x.addEventListener('click',()=>{filters.forEach(f=>f.value=f.dataset.reviewFilter==='sort'?'recent':'all');tags.forEach(t=>t.checked=false);limit=6;history.replaceState(null,'',location.pathname+location.hash);show()}));
-   $('[data-review-more]')?.addEventListener('click',()=>{limit+=6;show()});show();
- }
- const detail=$('[data-review-detail]');
- if(detail){
-   const id=new URLSearchParams(location.search).get('id');const r=REVIEWS.find(x=>x.id===id);
-   if(!r){detail.innerHTML='<h1>후기를 찾을 수 없습니다.</h1><p class="sd-sub-copy">전체 후기에서 다른 콘텐츠를 선택해 주세요.</p><a class="sd-sub-button" href="'+esc(urlRoot)+'">전체 후기 보기 ↗</a>'}
-   else{
-     detail.innerHTML=`<div class="sd-extra-demo-note">시연용 예시입니다. 사진은 모임 분위기를 보여주는 참고 이미지이며, 본문은 가상 후기입니다.</div><span class="sd-sub-eyebrow sd-extra-detail-kicker">${esc(eventTypes[r.occasion])} · SAMPLE REVIEW</span><h1>${esc(r.title)}</h1><div class="sd-sub-pills sd-extra-detail-tags">${r.tags.map(t=>`<span class="sd-sub-chip">#${esc(t)}</span>`).join('')}</div><div class="sd-extra-detail-photo">${reviewPhoto(r)}</div><div class="sd-extra-detail-meta"><div><span>모임 유형</span><strong>${esc(eventTypes[r.occasion])}</strong></div><div><span>방문 인원 (샘플)</span><strong>${r.size}명</strong></div><div><span>코스 메뉴</span><strong>${esc(r.course)}</strong></div><div><span>게시 유형</span><strong>시연용 샘플</strong></div></div><span class="sd-sub-eyebrow">REVIEW STORY</span><p class="sd-sub-copy">${esc(r.body)}</p><div class="sd-extra-related"><a href="${esc(cfg.nav_meeting+r.occasion+'/')}" class="sd-sub-button sd-sub-button--line">${esc(eventTypes[r.occasion])} 안내 보기 ↗</a><a href="${esc(cfg.nav_menu)}" class="sd-sub-button sd-sub-button--line">코스 메뉴 살펴보기 ↗</a><a href="${esc(cfg.nav_reservation)}" class="sd-sub-button">예약 상담 안내 ↗</a><a href="${esc(urlRoot)}" class="sd-sub-arrow-link">← 전체 후기로 돌아가기</a></div>`;
-   }
- }
 
  // Consultation: static hosting does not receive/store enquiries. Opens user's email program only.
  const consult=$('#sdConsultForm');

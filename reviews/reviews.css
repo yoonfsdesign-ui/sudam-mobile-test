@@ -1,0 +1,162 @@
+/* Review list and detail only. Shared brand tokens come from style.css. */
+:is([data-page="reviews"], [data-page="review_detail"]) #sdMain {
+  --review-serif: "Noto Serif KR", serif;
+  --review-paper: var(--tone-card);
+  --review-line: var(--tone-card-border);
+  --review-ink: var(--tone-control-text);
+  --review-inset: var(--sd-gutter, 20px);
+  color: var(--review-ink);
+  background: var(--review-paper);
+}
+.sd-review-cover {
+  position: relative;
+  display: grid;
+  min-height: clamp(265px, 76vw, 425px);
+  isolation: isolate;
+  align-items: end;
+  color: var(--tone-button-text);
+  background: var(--tone-brand);
+}
+.sd-review-cover img,
+.sd-review-cover::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sd-review-cover img { z-index: -2; object-fit: cover; object-position: center 49%; }
+.sd-review-cover::before { content: ""; z-index: -1; background: linear-gradient(180deg, transparent 27%, rgb(32 21 14 / 88%) 100%); }
+.sd-review-cover > div { padding: 25px var(--review-inset); }
+.sd-review-cover .sd-sub-eyebrow { color: inherit; }
+.sd-review-cover h1, .sd-review-detail-header h1 {
+  margin: 7px 0 9px;
+  font: 500 clamp(28px, 8.2vw, 44px)/1.42 var(--review-serif);
+  letter-spacing: -.052em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.sd-review-cover p { margin: 0; font-size: 13px; line-height: 1.65; word-break: keep-all; }
+.sd-review-disclosure {
+  margin: 0;
+  padding: 11px var(--review-inset);
+  border-bottom: 1px solid var(--review-line);
+  color: var(--sd-sub);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.sd-review-browse { padding: 29px var(--review-inset) 43px; scroll-margin-top: 122px; }
+.sd-review-browse > h2, .sd-review-next-step h2, .sd-review-planning h2,
+.sd-review-detail-booking h2, .sd-review-related h2 {
+  margin: 0 0 14px;
+  font: 500 clamp(21px, 6vw, 28px)/1.45 var(--review-serif);
+  letter-spacing: -.045em;
+  word-break: keep-all;
+}
+.sd-review-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.sd-review-types button {
+  min-height: 44px;
+  padding: 4px 7px;
+  border: 1px solid var(--review-line);
+  background: transparent;
+  color: var(--review-ink);
+  font: 500 12px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+.sd-review-types [aria-pressed="true"] {
+  border-color: var(--tone-button-bg);
+  background: var(--tone-button-bg);
+  color: var(--tone-button-text);
+}
+.sd-review-options { margin-top: 12px; border-bottom: 1px solid var(--review-line); }
+.sd-review-options summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  color: var(--tone-chip-text);
+  font-size: 12px;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+.sd-review-options summary::-webkit-details-marker { display: none; }
+.sd-review-options[open] summary span { transform: rotate(45deg); }
+.sd-review-option-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 13px; }
+.sd-review-option-fields label { display: grid; gap: 5px; font-size: 12px; }
+.sd-review-option-fields select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 1px solid var(--review-line);
+  background: var(--review-paper);
+  color: var(--review-ink);
+  font-size: 16px;
+}
+.sd-review-results-head { display: flex; justify-content: space-between; align-items: center; min-height: 47px; gap: 8px; }
+.sd-review-results-head p { margin: 0; color: var(--sd-sub); font-size: 12px; }
+.sd-review-results-head button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--tone-chip-text); font-size: 12px; cursor: pointer; }
+
+.sd-review-story { border-bottom: 1px solid var(--review-line); }
+.sd-review-story-link { display: grid; grid-template-columns: minmax(0, 35%) minmax(0, 1fr); gap: 12px; padding-block: 14px; }
+.sd-review-story-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--tone-chip-bg); }
+.sd-review-story-photo img, .sd-review-photo-rail img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center var(--review-photo-focus); }
+.sd-review-story-text { min-width: 0; }
+.sd-review-story-text > span { color: var(--tone-chip-text); font-size: 11px; font-weight: 650; }
+.sd-review-story-text h3 { margin: 4px 0 5px; font: 500 clamp(16px, 4.8vw, 23px)/1.46 var(--review-serif); letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; }
+.sd-review-story-text p { margin: 0; color: var(--sd-sub); font-size: 12px; line-height: 1.6; word-break: keep-all; }
+.sd-review-story-text small { display: inline-block; margin-top: 7px; font-size: 11px; color: var(--tone-chip-text); }
+.sd-review-story--lead .sd-review-story-link { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+.sd-review-story--lead .sd-review-story-photo { aspect-ratio: 16 / 10; }
+.sd-review-story--lead .sd-review-story-text { background: var(--tone-page); padding: 15px 14px 16px; }
+.sd-review-story--lead h3 { font-size: clamp(21px, 6.4vw, 30px); }
+.sd-review-more { width: 100%; margin-top: 16px; }
+.sd-review-empty { padding-block: 15px; color: var(--sd-sub); font-size: 13px; line-height: 1.7; }
+.sd-review-next-step { padding: 27px var(--review-inset) 32px; background: var(--tone-brand); color: var(--tone-footer-text); }
+.sd-review-next-step a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; border-top: 1px solid rgb(255 255 255 / 23%); font-size: 13px; }
+
+.sd-review-detail-header { padding: 18px var(--review-inset) 15px; }
+.sd-review-back { display: inline-flex; gap: 7px; align-items: center; min-height: 44px; color: var(--tone-chip-text); font-size: 12px; }
+.sd-review-detail-header .sd-sub-eyebrow { display: block; margin-top: 9px; }
+.sd-review-detail-header .sd-review-disclosure { padding: 0; border: 0; }
+.sd-review-photo-rail {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  background: var(--tone-chip-bg);
+}
+.sd-review-photo-rail::-webkit-scrollbar { display: none; }
+.sd-review-photo-rail img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.sd-review-photo-controls { display: flex; align-items: center; margin-inline: var(--review-inset); border-bottom: 1px solid var(--review-line); }
+.sd-review-photo-controls button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--review-ink); font-size: 20px; cursor: pointer; }
+.sd-review-photo-controls button:disabled { opacity: .34; cursor: default; }
+.sd-review-photo-count { margin-inline-start: auto; color: var(--sd-sub); font-size: 12px; font-variant-numeric: tabular-nums; }
+.sd-review-detail-copy { padding: 23px var(--review-inset) 25px; font-size: 14px; line-height: 1.86; word-break: keep-all; overflow-wrap: anywhere; }
+.sd-review-detail-copy p { margin: 0; }
+.sd-review-detail-copy .sd-review-pull {
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--tone-accent);
+  margin-bottom: 13px;
+  font: 500 clamp(20px, 6vw, 28px)/1.51 var(--review-serif);
+  letter-spacing: -.035em;
+}
+.sd-review-planning, .sd-review-related { padding: 24px var(--review-inset); border-top: 1px solid var(--review-line); }
+.sd-review-planning a { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 54px; padding-block: 7px; border-top: 1px solid var(--review-line); color: var(--tone-chip-text); font-size: 11px; }
+.sd-review-planning a strong { display: block; color: var(--review-ink); font-size: 14px; }
+.sd-review-detail-booking { padding: 24px var(--review-inset) 13px; background: var(--tone-page); }
+.sd-review-detail-booking > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sd-review-phone { display: inline-flex; align-items: center; min-height: 44px; color: var(--tone-chip-text); font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sd-review-photo-rail { scroll-behavior: smooth; }
+}
+
+/* These legacy disclosure and hidden states are scoped to the review routes. */
+:is([data-page="reviews"], [data-page="review_detail"]) .sd-prototype-note,
+:is([data-page="reviews"], [data-page="review_detail"]) #sdMain [hidden] { display: none !important; }
+.sd-subpage .sd-review-cover .sd-sub-eyebrow { color: var(--tone-button-text); }
