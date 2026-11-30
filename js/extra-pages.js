@@ -28,6 +28,8 @@
  if(consult){
    const fields=new URLSearchParams(location.search);const given=fields.get('type');
    const type=$('#sdConsultType');if(type&&eventTypes[given])type.value=given;
+   const course=consult.elements.namedItem('course');
+   if(course&&Array.from(course.options).some(option=>option.value===fields.get('course')))course.value=fields.get('course');
    const date=$('#sdConsultDate');if(date){const now=new Date();const local=new Date(now.getTime()-now.getTimezoneOffset()*60000);date.min=local.toISOString().slice(0,10)}
    const status=$('#sdConsultStatus');
    const createDraft=()=>{

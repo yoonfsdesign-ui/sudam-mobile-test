@@ -120,27 +120,5 @@
    render();
  }
 
- // Real course comparisons use one data source; no unverified prices or dishes.
- const left=$('[data-compare-left]'),right=$('[data-compare-right]');
- if(left&&right){
-   const courses={
-     daegam:{name:'대감상',price:'가격 확인 중',feature:'정갈한 한정식 코스',occasion:'가족모임 · 일반 모임',dish:'상세 메뉴 확정 후 반영'},
-     jinyeon:{name:'진연상',price:'62,000원 / 1인',feature:'수담 대표 시그니처 코스',occasion:'생신 · 상견례',dish:'상세 메뉴 확정 후 반영'},
-     sura:{name:'수라상',price:'82,000원 / 1인',feature:'격식을 갖춘 프리미엄 코스',occasion:'VIP · 비즈니스 모임',dish:'상세 메뉴 확정 후 반영'}
-   };
-   const fields=[['코스','name'],['가격','price'],['특징','feature'],['추천 모임','occasion'],['요리 구성','dish']];
-   function draw(){
-     const a=courses[left.value],b=courses[right.value],grid=$('[data-compare-grid]');if(!grid)return;
-     grid.replaceChildren();
-     fields.forEach(([label,key])=>{
-       [label,a[key],b[key]].forEach((t,i)=>{
-         const cell=document.createElement('div');cell.textContent=t;
-         if(key==='name'&&i>0)cell.className='sd-sub-cellname';
-         grid.appendChild(cell);
-       });
-     });
-     $('[data-compare-alert]').hidden=left.value!==right.value;
-   }
-   [left,right].forEach(el=>el.addEventListener('change',draw));draw();
- }
+
 })();
