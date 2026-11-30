@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../css/subpages.css?v=20261022-59" />
 <link rel="stylesheet" href="../css/polish-v5.9.css?v=20261022-59" /><link rel="stylesheet" href="../css/polish-v5.11.css?v=20261022-511" /><link rel="stylesheet" href="../css/polish-v5.12.css?v=20261022-512" /><link rel="stylesheet" href="../css/polish-v5.13.css?v=20261022-513" /><link rel="stylesheet" href="../css/polish-v5.14.css?v=20261022-514" /><link rel="stylesheet" href="../css/polish-v5.18.css?v=20261023-518" /><link rel="stylesheet" href="../css/polish-v5.19.css?v=20261023-519" /><link rel="stylesheet" href="../css/polish-v5.20.css?v=20261023-520" /><link rel="stylesheet" href="../css/polish-v5.21.css?v=20261023-521" /><link rel="stylesheet" href="../css/polish-v5.22.css?v=20261023-522" />
 <link rel="stylesheet" href="../css/subpage-editorial.css?v=20261130-1"/>
+<link rel="stylesheet" href="../css/subpage-ux.css?v=20261130-1"/>
 </head>
 <body class="sd-subpage" data-page="about">
 <a class="sd-skip" href="#sdMain">본문 바로가기</a>
@@ -62,7 +63,7 @@
  <div class="sd-sub-image sd-sub-image--wide"><img src="../images/hero-main.jpg" alt="수담의 한정식 상차림을 준비하는 모습" loading="lazy"/></div>
  <div class="sd-sub-story-copy"><span class="sd-sub-eyebrow">OUR PHILOSOPHY</span><h3 class="sd-sub-h3">한식의 깊이를 담아,<br>소중한 순간을 완성합니다.</h3><p class="sd-sub-copy">좋은 재료를 고르고 정성스럽게 준비한 한 상. 수담한정식은 전통 한식의 가치를 오늘의 식탁에 전하고자 합니다.</p></div>
  <div class="sd-sub-rule"></div>
- <div class="sd-sub-chef"><div class="sd-sub-image"><img src="../images/strength-02-chef-food.jpg" alt="한식 상차림 앞에 선 조리복 차림의 인물" loading="lazy"/></div><div><span class="sd-sub-eyebrow">MASTER CHEF</span><h3 class="sd-sub-h3">한식 명인의<br>정성과 철학</h3><p class="sd-sub-copy">이성자 명인의 한식을 향한 철학과 전문성을 소개합니다. 공식 프로필 사진 및 상세 이력은 자료 확인 후 반영합니다.</p></div></div>
+ <div class="sd-sub-chef" data-sub-reveal><div class="sd-sub-image"><img src="../images/strength-02-chef-food.jpg" alt="한식 상차림 앞에 선 조리복 차림의 인물" loading="lazy"/></div><div><span class="sd-sub-eyebrow">MASTER CHEF</span><h3 class="sd-sub-h3">한식 명인의<br>정성과 철학</h3><p class="sd-sub-copy">이성자 명인의 한식을 향한 철학과 전문성을 소개합니다. 공식 프로필 사진 및 상세 이력은 자료 확인 후 반영합니다.</p></div></div>
  <div class="sd-sub-rule"></div>
  <span class="sd-sub-eyebrow">RECOGNITION</span><h3 class="sd-sub-h3">수담이 쌓아온 신뢰</h3>
  <div class="sd-sub-ribbon"><div class="sd-sub-ribbon-visual"><img src="../images/trust-blue-ribbon-icon.png" alt="" loading="lazy"/></div><p class="sd-sub-copy">블루리본 5회 선정</p></div>
@@ -76,8 +77,8 @@
   <div class="sd-sub-space-tabs" role="group" aria-label="공간 이미지 분류 선택">
    <button type="button" data-gallery-filter="전체" class="is-active" aria-pressed="true">전체</button><button type="button" data-gallery-filter="외관">외관</button><button type="button" data-gallery-filter="로비">로비</button><button type="button" data-gallery-filter="프라이빗룸">프라이빗룸</button><button type="button" data-gallery-filter="행사 공간">행사 공간</button>
   </div>
-  <button class="sd-sub-space-view" type="button" data-gallery-zoom aria-label="현재 공간 이미지 크게 보기"><img src="../images/valet-building.jpg" data-gallery-photo alt="수담한정식 매장 외관"/><span class="sd-image-slot" data-gallery-placeholder hidden>이미지 영역</span><span class="sd-sub-zoom" aria-hidden="true">⤢</span></button>
-  <div class="sd-sub-space-caption"><h3 data-gallery-title>공간 소개</h3><span data-gallery-count>01 / 05</span></div>
+  <button class="sd-sub-space-view" type="button" data-gallery-zoom aria-label="현재 공간 이미지 크게 보기"><img src="../images/valet-building.jpg" data-gallery-photo alt="수담한정식 매장 외관"/><span class="sd-image-slot" data-gallery-placeholder hidden>이미지 영역</span><span class="sd-sub-zoom" aria-hidden="true">크게 보기 <span>⤢</span></span></button>
+  <div class="sd-sub-space-caption"><h3 data-gallery-title>공간 소개</h3><span data-gallery-count aria-live="polite">01 / 05</span></div>
   <p class="sd-sub-space-desc" data-gallery-desc>다양한 모임 공간을 확인해 보세요.</p>
   <div class="sd-sub-gallery-nav"><button type="button" data-gallery-prev aria-label="이전 공간 사진">←</button><div data-gallery-dots class="sd-sub-gallery-dots" aria-hidden="true"></div><button type="button" data-gallery-next aria-label="다음 공간 사진">→</button></div>
  </div>
@@ -85,24 +86,17 @@
 </section>
 <section class="sd-sub-section" id="news">
  <div class="sd-sub-heading"><div class="sd-kicker">NEWS & EVENTS</div><h2>수담의 새로운 소식</h2><div class="sd-subornament" aria-hidden="true">✦</div><p>수담한정식에서 전하는 다양한 이야기를 확인해 보세요.</p></div>
- <article class="sd-sub-news-main">
- <div class="sd-sub-news-copy"><span class="sd-sub-chip">소식 준비 중</span><h3>수담한정식의 새로운 소식을<br>전해드립니다</h3><p>진행 중인 행사 및 운영 소식은 자료 확인 후 이곳에서 안내합니다.</p><button type="button" class="sd-sub-arrow-link" data-news-index="0">자세히 보기 <span aria-hidden="true">↗</span></button></div></article>
- <div class="sd-sub-news-items">
-  <button class="sd-sub-news-item" type="button" data-news-index="1"><div><span class="sd-sub-small-label">NEWS</span><strong>새로운 이야기 등록 준비 중</strong><time>추후 등록</time></div><span aria-hidden="true">›</span></button>
-  <button class="sd-sub-news-item" type="button" data-news-index="2"><div><span class="sd-sub-small-label">EVENT</span><strong>행사 정보 등록 준비 중</strong><time>추후 등록</time></div><span aria-hidden="true">›</span></button>
-  <div data-news-extra hidden><button class="sd-sub-news-item" type="button" data-news-index="0"><div><span class="sd-sub-small-label">NOTICE</span><strong>수담한정식 소식 안내</strong><time>등록 준비 중</time></div><span aria-hidden="true">›</span></button></div>
- </div>
- <button class="sd-sub-button sd-sub-button--line" type="button" data-news-expand aria-expanded="false">소식 전체보기 <span aria-hidden="true">↗</span></button>
+ <p class="sd-about-news-status">공개된 소식이 없습니다.</p>
 </section>
 <section class="sd-sub-section" id="partnership">
  <div class="sd-sub-heading"><div class="sd-kicker">PARTNERSHIP</div><h2>수담과 함께하는<br>특별한 협력</h2><div class="sd-subornament" aria-hidden="true">✦</div><p>기업 행사와 단체 모임부터 다양한 협력 제안까지</p></div>
  <div class="sd-sub-partner-panel"><span class="sd-sub-eyebrow">OUR PARTNERS</span><h3 class="sd-sub-h3">함께한 기업과 기관</h3><p class="sd-sub-copy">실제 방문 및 제휴 사례는 공개 승인을 받은 자료만 등록합니다.</p></div>
  <div class="sd-sub-partner-contact"><span class="sd-sub-eyebrow">BUSINESS INQUIRY</span><h3 class="sd-sub-h3">제휴 및 단체행사 문의</h3><p>행사 목적과 인원, 일정에 맞는 상담을 안내합니다.</p><a class="sd-sub-button" href="tel:025584900">전화로 제휴 문의하기 ↗</a>
- <a class="sd-sub-button sd-sub-button--line" href="#!" data-url-key="proposal_pdf">제안서 PDF 다운로드 ↓</a><div class="sd-sub-notice">제안서 PDF는 원본 자료를 등록한 후 다운로드 링크가 활성화됩니다.</div></div>
+ <a class="sd-sub-button sd-sub-button--line" href="#!" data-url-key="proposal_pdf">제안서 PDF 다운로드 ↓</a><div class="sd-sub-notice">제안서가 필요하시면 전화로 문의해 주세요.</div></div>
  <span class="sd-sub-eyebrow">SUDAM GROUP BRANDS</span><h3 class="sd-sub-h3">수담외식그룹 브랜드</h3><p class="sd-sub-copy">다양한 외식 경험으로 고객의 일상과 특별한 순간을 함께합니다.</p>
  <div class="sd-sub-brand-list"><div>수담한정식 <span>한정식 다이닝</span></div><div>구룡각 <span>중식 다이닝</span></div><div>수담식품관 <span>식품관</span></div></div>
 </section>
-<div class="sd-sub-closing"><span class="sd-sub-eyebrow" style="color:#ddc098">SUDAM HANJEONGSIK</span><h2>소중한 자리에<br>정성을 더합니다.</h2><p>예약 및 모임 상담을 도와드립니다.</p><a href="tel:025584900" class="sd-sub-button">예약 문의하기 ↗</a></div>
+<div class="sd-sub-closing"><span class="sd-sub-eyebrow" style="color:#ddc098">SUDAM HANJEONGSIK</span><h2>소중한 자리에<br>정성을 더합니다.</h2><p>예약 및 모임 상담을 도와드립니다.</p><a href="../reservation/" class="sd-sub-button">예약 안내 보기 ↗</a><a href="tel:025584900" class="sd-sub-arrow-link">전화로 예약 문의 ↗</a></div>
 <div class="sd-sub-overlay" data-sub-overlay aria-hidden="true"><div class="sd-sub-dialog" role="dialog" aria-modal="true" aria-labelledby="sdSubModalTitle"><button type="button" class="sd-sub-dialog-close" data-sub-modal-close aria-label="닫기">×</button><h2 id="sdSubModalTitle" data-sub-modal-title></h2><div data-sub-modal-body></div></div></div>
 
 </main>
@@ -118,6 +112,6 @@
 </div>
 <script src="../js/site-config.js?v=20261022-59"></script>
 <script src="../js/main.js?v=20261022-59"></script>
-<script src="../js/subpages.js?v=20261130-1"></script>
+<script src="../js/subpages.js?v=20261130-ux1"></script>
 </body>
 </html>

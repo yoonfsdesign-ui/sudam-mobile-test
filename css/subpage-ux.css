@@ -1,0 +1,270 @@
+/* Loaded by subpages only. The home comparison layouts do not use these rules. */
+.sd-subpage {
+  --sd-sub-focus: var(--tone-control-text, #4c3520);
+  --sd-sub-action: var(--tone-chip-text, #68472d);
+}
+
+.sd-subpage :is(#sdMain, .sd-header-wrap, .sd-drawer, .sd-footer, .sd-bottom-cta)
+:is(a, button, summary, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--sd-sub-focus);
+  outline-offset: 3px;
+}
+.sd-subpage :is(.sd-header-wrap, .sd-drawer, .sd-footer) :is(a, button):focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
+.sd-subpage #sdMain :is(a, button, summary) {
+  -webkit-tap-highlight-color: transparent;
+}
+.sd-subpage #sdMain :is(a, button, summary):not(:disabled, [aria-disabled="true"]):active {
+  box-shadow: inset 0 0 0 100px rgb(130 90 49 / 13%);
+}
+.sd-subpage #sdMain :is(a, button, summary, select, input[type="radio"]) { touch-action: manipulation; }
+.sd-subpage #sdMain :is(.sd-review-photo-rail, .sd-sub-space-view) {
+  scroll-margin-block: var(--sd-sub-anchor-offset, 118px) 72px;
+}
+.sd-subpage #sdMain .sd-sub-space-view { touch-action: pan-y pinch-zoom; }
+
+.sd-subpage :is(a[href="#!"][data-url-key], a[data-placeholder-link="true"], .sd-prototype-note),
+.sd-subpage :is(.sd-language, .sd-family, .sd-footer-links--top, .sd-sns, .sd-drawer-language):not(:has(a[href]:not([href="#!"], [data-placeholder-link="true"]))),
+.sd-subpage .sd-language:not(:has(a[href]:not([href="#!"], [data-placeholder-link="true"]))) + .sd-globe {
+  display: none !important;
+}
+.sd-subpage:not([data-page="reservation"]) .sd-bottom-cta:has(a.phone):not(:has(a.js-reservation-url:not([href="#!"], [data-placeholder-link="true"]), a.js-kakao-url:not([href="#!"], [data-placeholder-link="true"]))) {
+  grid-template-columns: 1fr !important;
+}
+
+/* Off-screen navigation should be skipped by keyboard focus. */
+.sd-subpage :is(.sd-drawer:not(.is-open), .sd-bottom-cta.is-hidden) { visibility: hidden; }
+.sd-subpage .sd-drawer { overflow-y: auto; }
+.sd-subpage .sd-family-btn { min-height: 44px !important; }
+
+.sd-subpage .sd-subanchors { top: var(--sd-sub-header-height, 102px); }
+.sd-subpage #sdMain :is(.sd-sub-section[id], .sd-extras-panel[id], #beverage, #sdInvitationForm, #sdInvitePreview) {
+  scroll-margin-top: var(--sd-sub-anchor-offset, 166px);
+}
+.sd-subpage .sd-subanchors a { min-height: 44px; padding-inline: 2px; }
+.sd-subpage .sd-subanchors a[aria-current="location"] {
+  border-bottom-color: var(--tone-accent);
+  background: var(--tone-chip-bg);
+  color: var(--sd-sub-focus);
+}
+.sd-subpage .sd-subanchors a:focus-visible { outline-offset: -4px; }
+
+.sd-subpage #sdMain .sd-sub-button { min-height: 46px; }
+.sd-subpage #sdMain :is(.sd-sub-arrow-link, .sd-reservation-parking-jump, .sd-reservation-online a) {
+  min-height: 44px;
+  color: var(--sd-sub-action);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .28em;
+}
+.sd-subpage #sdMain .sd-sub-closing .sd-sub-arrow-link { color: inherit; }
+.sd-subpage #sdMain :is(button, select):disabled { opacity: .58; cursor: default; }
+.sd-subpage #sdMain :is(button, a)[aria-disabled="true"] { opacity: .58; cursor: default; }
+.sd-subpage #sdMain :is(select, input, textarea) { min-width: 0; }
+.sd-subpage #sdMain :is(.sd-sub-button, .sd-sub-arrow-link, .sd-occasion-link, .sd-review-story-link, summary) {
+  transition: background-color 150ms ease, box-shadow 120ms ease;
+}
+.sd-subpage #sdMain details > summary { min-height: 44px; }
+.sd-subpage #sdMain :is(.sd-extra-faq, .sd-course-comparison details, .sd-extras-group, .sd-review-options)[open] > summary {
+  color: var(--sd-sub-action);
+}
+
+.sd-subpage #sdMain :is(.sd-occasion-more, .sd-review-story-text small) > span {
+  display: inline-block;
+  transition: transform 130ms ease;
+}
+.sd-subpage #sdMain :is(.sd-occasion-link, .sd-review-story-link):active :is(.sd-occasion-more, .sd-review-story-text small) > span {
+  transform: translate(2px, -2px);
+}
+
+/* About uses a picture-led caption with controls separate from the photograph. */
+[data-page="about"] .sd-sub-story-copy {
+  margin: 15px 0 0 9px;
+  padding: 0 0 4px 16px;
+  border-inline-start: 1px solid var(--tone-accent);
+}
+[data-page="about"] .sd-sub-story-copy .sd-sub-copy { max-width: 32ch; }
+[data-page="about"] .sd-sub-space-view .sd-sub-zoom {
+  width: auto;
+  height: auto;
+  min-height: 34px;
+  padding: 5px 11px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-radius: 2px;
+  font-size: 12px;
+  background: rgb(38 27 19 / 82%);
+}
+[data-page="about"] .sd-sub-zoom > span { font-size: 15px; }
+[data-page="about"] .sd-sub-gallery-nav button { width: 44px; height: 44px; }
+[data-page="about"] .sd-sub-space-caption { padding-bottom: 9px; border-bottom: 1px solid var(--tone-card-border); }
+[data-page="about"] .sd-sub-closing .sd-sub-arrow-link { margin-top: 6px; }
+[data-page="about"] a[data-url-key="proposal_pdf"]:not([href="#!"], [data-placeholder-link="true"]) + .sd-sub-notice { display: none; }
+.sd-about-news-status {
+  border-block: 1px solid var(--tone-card-border);
+  padding-block: 15px;
+  color: var(--sd-sub);
+  font-size: 13px;
+}
+
+/* The course index is an index of links. Details are structured as a reading list. */
+[data-page="menu"] .sd-course-index a {
+  grid-template-columns: minmax(0, 1fr) 14px;
+  align-items: center;
+  padding-inline: 12px;
+}
+[data-page="menu"] .sd-course-index a::after {
+  content: "";
+  grid-area: 1 / 2 / span 2;
+  width: 7px;
+  height: 7px;
+  border: solid var(--sd-sub-action);
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+[data-page="menu"] .sd-course-index a:focus-visible { outline-offset: -4px; }
+[data-page="menu"] .sd-sub-field select {
+  min-height: 46px;
+  border-color: var(--tone-control-border);
+  border-radius: 2px;
+  background: var(--tone-card);
+  color: var(--sd-sub-focus);
+}
+[data-page="menu"] .sd-sub-compare-selects { margin-bottom: 8px; }
+[data-page="menu"] :is(.sd-course-comparison, .sd-extras-panel) summary:focus-visible { outline-offset: -2px; }
+[data-page^="course_"] .sd-course-stage > ul {
+  list-style: none;
+  padding: 0;
+}
+[data-page^="course_"] .sd-course-stage li {
+  padding-inline-start: 11px;
+  position: relative;
+}
+[data-page^="course_"] .sd-course-stage li::before {
+  content: "";
+  position: absolute;
+  top: .77em;
+  inset-inline-start: 0;
+  width: 4px;
+  border-top: 1px solid var(--tone-accent);
+}
+
+/* Occasion links follow a single editorial grid, with one target per entry. */
+[data-page="occasions"] .sd-extra-occasion-card { display: block; overflow: visible; padding: 0; }
+.sd-occasion-link {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: 12px;
+  padding-block: 16px;
+  color: inherit;
+}
+.is-feature .sd-occasion-link { display: block; padding-top: 0; }
+[data-page="occasions"] .is-feature .sd-extra-occasion-info {
+  margin-inline-start: 8px;
+  padding: 11px 0 0 12px;
+  border-inline-start: 1px solid var(--tone-accent);
+}
+.sd-occasion-more,
+.sd-review-story-text small {
+  color: var(--sd-sub-action);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .26em;
+}
+.sd-occasion-more { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+[data-page^="occasion_"] #space > .sd-extra-detail-intro {
+  margin: 0 0 19px;
+  padding: 0 0 0 12px;
+  border-inline-start: 2px solid var(--tone-accent);
+  border-radius: 0;
+  background: transparent;
+}
+[data-page^="occasion_"] .sd-extra-checks {
+  display: grid;
+  gap: 0;
+  margin: 8px 0 0;
+}
+[data-page^="occasion_"] .sd-extra-checks span {
+  padding: 6px 0;
+  border: 0;
+  border-top: 1px solid var(--tone-card-border);
+  background: transparent;
+}
+[data-page^="occasion_"] .sd-extra-course-reco {
+  border: 0;
+  border-block: 1px solid var(--tone-card-border);
+  background: transparent;
+  border-radius: 0;
+}
+[data-page^="occasion_"] .sd-extra-course-reco > img {
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+[data-page^="occasion_"] .sd-extra-course-reco-body { padding: 16px 0; }
+[data-page^="occasion_"] .sd-extra-related .sd-sub-arrow-link { justify-self: start; }
+
+/* Reservation emphasizes the two travel modes and the confirmed contact routes. */
+[data-page="reservation"] .sd-location-links a { text-underline-offset: .25em; text-decoration: underline; }
+[data-page="reservation"] .sd-location-links a:focus-visible { outline-color: currentColor; outline-offset: -5px; }
+[data-page="reservation"] .sd-location-transit { padding-top: 24px; }
+[data-page="reservation"] .sd-location-station,
+[data-page="reservation"] .sd-location-walk {
+  position: relative;
+  margin: 0;
+  padding: 10px 0 10px 20px;
+  border-top: 1px solid var(--tone-card-border);
+}
+[data-page="reservation"] :is(.sd-location-station, .sd-location-walk)::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 18px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--sd-sub-action);
+  border-radius: 50%;
+}
+[data-page="reservation"] .sd-location-walk::before { background: var(--sd-sub-action); }
+[data-page="reservation"] .sd-location-line { padding-block: 1px; }
+[data-page="reservation"] .sd-reservation-booking a:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+[data-page="reservation"] .sd-extra-consent { display: flex; align-items: center; min-height: 44px; }
+[data-page="reservation"] #sdConsultStatus:not(:empty) {
+  border-inline-start: 2px solid var(--tone-accent);
+  padding: 8px 10px;
+  background: var(--tone-card);
+}
+
+[data-page="invitation"] .sd-extra-invitation-head { padding-bottom: 23px; }
+[data-page="invitation"] #sdInvitationForm { padding-top: 16px; border-top: 1px solid var(--tone-card-border); }
+[data-page="invitation"] .sd-extra-field :is(input, select, textarea) { font-size: 16px; }
+[data-page="invitation"] .sd-extra-invite-reset { min-height: 44px; text-underline-offset: .25em; }
+[data-page="invitation"] .sd-extra-template-swatch { min-height: 44px; }
+[data-page="review_detail"] :is(.sd-review-back, .sd-review-phone) {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+[data-page="review_detail"] .sd-review-planning a strong { font-size: 15px; }
+[data-page="review_detail"] .sd-review-photo-controls button + button { border-inline-start: 1px solid var(--tone-card-border); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sd-sub-details-enter {
+    from { opacity: .72; transform: translateY(-3px); }
+    to { opacity: 1; transform: none; }
+  }
+  .sd-subpage #sdMain :is(.sd-extra-faq, .sd-course-comparison details, .sd-extras-group, .sd-review-options)[open] > :not(summary) {
+    animation: sd-sub-details-enter 180ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sd-subpage #sdMain :is(a, button, summary, img, .sd-review-photo-rail, .sd-occasion-more > span, .sd-review-story-text small > span) {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .sd-subpage :is(.sd-drawer, .sd-dim, .sd-bottom-cta) { transition: none !important; }
+}
