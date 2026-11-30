@@ -35,7 +35,10 @@
       menuBtn.setAttribute('aria-expanded',String(open));
       dim.classList.toggle('is-open',open);
       drawer.classList.toggle('is-open',open);
-      if(open) wasLocked=body.classList.contains('sd-lock');
+      if(open){
+        drawer.classList.add('has-opened');
+        wasLocked=body.classList.contains('sd-lock');
+      }
       body.classList.toggle('sd-lock',open || wasLocked);
       drawer.inert=!open;
       if(open){
