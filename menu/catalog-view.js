@@ -20,7 +20,7 @@ if (comparison) {
   const requested = new URLSearchParams(location.search).get('course');
   if (Object.hasOwn(courses, requested)) {
     left.value = requested;
-    if (right.value === requested) right.value = 'jinyeon';
+    if (right.value === requested) right.value = requested === 'jinyeon' ? 'sura' : 'jinyeon';
   }
 
   function draw() {

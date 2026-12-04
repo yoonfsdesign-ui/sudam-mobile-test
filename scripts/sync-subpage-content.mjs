@@ -103,7 +103,6 @@ sync('about/index.html', {
   rooms: `<div id="room-guide" class="sd-room-guide">
       <div class="sd-room-stats"><div><strong>${venue.rooms}실</strong><span>프라이빗 룸</span></div><div><strong>${venue.seats}석</strong><span>전체 좌석</span></div></div>
       <p class="sd-sub-copy">소규모 가족식사부터 최대 ${venue.maxGuests}인 규모의 단체행사까지, 모임 목적과 인원에 맞춰 공간을 안내합니다. 일부 공간은 가변형 벽면을 열어 확장할 수 있습니다.</p>
-      ${note(roomGuidance)}
       <h3 class="sd-sub-h3 sd-room-guide-title" id="room-filter-title">인원과 목적에 맞는 룸 찾기</h3>
       <form class="sd-room-filter" data-room-filter aria-labelledby="room-filter-title" hidden>
         <label for="room-guests">예상 인원<input id="room-guests" name="people" type="number" min="1" step="1" inputmode="numeric" placeholder="예: 12"></label>
@@ -114,10 +113,11 @@ sync('about/index.html', {
       <p class="sd-room-status" data-room-status role="status" aria-live="polite"></p>
       ${plan}
       <h3 class="sd-sub-h3 sd-room-guide-title" id="room-list">룸 유형별 상세 안내</h3>
+      ${note(roomGuidance)}
       <div class="sd-room-grid">${Object.entries(rooms).map(([id, item]) => roomCard(id, item)).join('\n')}</div>
       <div data-room-empty hidden>${link(consultURL('../'), '가능한 공간 상담하기')}</div>
     </div>
-    <h3 class="sd-sub-h3 sd-room-gallery-title">매장 공간 둘러보기</h3>
+    <h3 class="sd-sub-h3 sd-room-gallery-title" id="space-gallery">매장 공간 둘러보기</h3>
     ${note('아래 사진은 공간의 분위기를 살펴보는 참고 이미지입니다. 룸 유형별 사진은 확인 후 반영합니다.')}`,
 });
 
@@ -169,8 +169,12 @@ for (const slug of occasionSlugs) {
   const first = courses[item.courses[0]];
   // Existing calculator stays tied to the first listed course.
   sync(`occasions/${slug}/index.html`, {
+    'occasion-overview': `<div class="sd-occasion-overview">
+      <div><span>대표 인원</span><strong>${text(item.guests)}</strong></div>
+      ${link(consultURL('../../', {type: slug}), '이 모임 상담하기')}
+    </div>`,
     'occasion-rooms': `<div class="sd-planning-block">
-      ${facts([['대표 인원', item.guests], ['추천 대상', item.audience]])}
+      ${facts([['추천 대상', item.audience]])}
       <h3 class="sd-sub-h3">추천 룸 후보</h3>${roomSuggestions(item)}
       ${note('대표 인원은 모임 준비를 위한 참고 기준입니다. 실제 배정과 이용 조건은 예약 상담에서 확인해 주세요.')}${slug === 'corporate' ? '\n      ' + link('../group/', '더 큰 규모의 행사는 단체행사 안내 보기') : ''}
     </div>`,
@@ -181,14 +185,16 @@ for (const slug of occasionSlugs) {
     'budget-result': `<div class="sd-extra-budget-result" data-budget-result aria-live="polite">약 ${(first.price * 10).toLocaleString('ko-KR')}원</div>`,
     'occasion-options': eventOptions(item),
     ...(slug === 'family' ? {
-      birthday: `<div class="sd-birthday-guide" id="birthday">
-        <h3 class="sd-sub-h3">부모님의 생신을 축하하는 자리</h3>
+      birthday: `<details class="sd-birthday-guide" id="birthday">
+        <summary><span>부모님의 생신을 축하하는 자리</span><small>${text(birthday.guests)} · 생신잔치 안내</small></summary>
+        <div class="sd-birthday-content">
         ${facts([['생신잔치 대표 인원', birthday.guests], ['추천 대상', birthday.audience]])}
         ${roomSuggestions(birthday)}
         ${courseSuggestions(birthday.courses)}
         ${eventOptions(birthday)}
         ${link(consultURL('../../', {type: 'birthday'}), '생신잔치 상담하기', 'sd-sub-button sd-sub-button--line')}
-      </div>`,
+        </div>
+      </details>`,
     } : {}),
   });
 }
@@ -216,23 +222,26 @@ for (const [id, course] of Object.entries(courses)) {
 }
 
 sync('reservation/index.html', {
-  'reservation-planning': `${durationBlock()}
-    ${note(foodRequests)}
-    ${link('../about/#room-guide', '인원과 목적에 맞는 룸 보기')}`,
+  'reservation-planning': `<nav class="sd-local-links" aria-label="문의 전 참고">
+    <a href="../about/#room-guide">인원에 맞는 룸</a>
+    <a href="#faq-dining">코스 시간 · 식사 요청</a>
+  </nav>`,
   'reservation-rooms': Object.entries(rooms).map(([id, room]) => `<option value="${id}">${text(room.name)}</option>`).join(''),
   'reservation-space-faq': [
     faq('모임 인원에 맞는 룸을 추천받을 수 있나요?', roomGuidance),
     faq('원하는 룸을 지정할 수 있나요?', '희망하는 룸을 상담에서 알려 주세요. 실제 배정은 예약 상황과 모임의 규모에 따라 안내합니다.'),
     faq('모임은 최대 몇 명까지 가능한가요?', `가변형 향연을 확장하면 최대 ${venue.maxGuests}명까지 이용할 수 있습니다. 실제 가능 인원은 행사 구성과 예약 상황에 따라 확인해 주세요.`),
     faq('룸을 연결하여 사용할 수 있나요?', `${connections.join(' · ')}는 각각 최대 ${rooms.linked.max}석으로 연결할 수 있습니다. 향연은 벽면을 열어 확장할 수 있습니다.`),
+    faq('대규모 가족모임도 가능한가요?', `${occasions.family.guests} 규모의 가족모임을 안내합니다. 명절 친인척 모임부터 대가족 식사까지 날짜와 인원에 맞는 룸을 상담해 주세요.`),
   ].join('\n'),
-  'reservation-extra-faq': [
+  'reservation-dining-faq': [
     faq('한정식 코스는 얼마나 걸리나요?', `${duration}을 예상해 주세요. ${durationNote}`),
     faq('알레르기나 못 먹는 음식이 있는 경우 어떻게 하나요?', foodRequests),
     faq('어르신과 함께 방문할 경우 식사 진행을 조절할 수 있나요?', '예약 상담에 어르신 동반 여부와 요청 사항을 남겨 주세요. 함께하시는 분들의 식사 속도를 살피며 코스를 진행합니다.'),
+  ].join('\n'),
+  'reservation-events-faq': [
     faq('행사 장비나 부대옵션을 이용할 수 있나요?', optionGuidance + ' ' + equipmentNote),
     faq('현수막이나 행사 세팅을 요청할 수 있나요?', '행사 목적과 인원을 알려 주시면 세팅과 현수막을 상담해 드립니다. 생신잔치 기본 현수막은 무료이며 문구를 변경할 수 있습니다.'),
-    faq('대규모 가족모임도 가능한가요?', `${occasions.family.guests} 규모의 가족모임을 안내합니다. 명절 친인척 모임부터 대가족 식사까지 날짜와 인원에 맞는 룸을 상담해 주세요.`),
   ].join('\n'),
 });
 

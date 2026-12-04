@@ -4,6 +4,21 @@
  const $=(s,c=document)=>c.querySelector(s);
  const $$=(s,c=document)=>Array.from(c.querySelectorAll(s));
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const configuredActions=$$('[data-configured-action]');
+ configuredActions.forEach(link=>{
+   link.hidden=!window.SUDAM_CONFIG?.urls?.[link.dataset.urlKey];
+ });
+ const contactChannels=$('[data-reservation-channels]');
+ if(contactChannels && $('[data-configured-action]:not([hidden])',contactChannels)){
+   $('[data-reservation-unavailable]',contactChannels).hidden=true;
+ }
+
+ function openLinkedDetails(){
+   const target=document.getElementById(location.hash.slice(1));
+   if(target?.matches('main details')) target.open=true;
+ }
+ openLinkedDetails();
+ window.addEventListener('hashchange',openLinkedDetails);
 
  // Use measured sticky heights for both scrolling and section tracking.
  const anchorNav=$('.sd-subanchors');
