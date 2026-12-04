@@ -1,0 +1,162 @@
+/* Editorial hierarchy and local journeys. Loaded only on the subpages. */
+.sd-subpage #sdMain :is(.sd-local-links, .sd-occasion-overview, .sd-course-at-a-glance, .sd-faq-categories) {
+  --sd-editorial-rule: var(--tone-card-border, #d6c5b0);
+}
+.sd-subpage #sdMain :is(#room-filter-title, #space-gallery, #all-reviews, .sd-faq-categories section, .sd-extra-occasion-card[id]) {
+  scroll-margin-top: var(--sd-sub-anchor-offset, 166px);
+}
+.sd-subpage #sdMain [data-configured-action][hidden] { display: none; }
+
+.sd-local-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: .5rem 0 1rem;
+  border-block: 1px solid var(--sd-editorial-rule);
+}
+.sd-local-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sd-sub-action);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+[data-page="about"] #space .sd-sub-heading { margin-bottom: .65rem; }
+[data-page="about"] #space .sd-room-guide-title { margin-top: 1.4rem; }
+[data-page="about"] #space .sd-room-stats { background: transparent; }
+[data-page="about"] .sd-room-grid { gap: 0 1rem; }
+[data-page="about"] .sd-room-grid .sd-room-card {
+  border: 0;
+  border-top: 1px solid var(--sd-line);
+  background: transparent;
+  padding-inline: 0;
+}
+[data-page="about"] .sd-room-grid .sd-room-card .sd-planning-facts > div {
+  border-top: 0;
+  padding-block: .18rem;
+}
+[data-page="about"] .sd-room-grid .sd-room-details { border-bottom: 0; }
+[data-page="about"] #news.sd-sub-section { padding-block: 30px 34px; }
+[data-page="about"] #news .sd-sub-heading { margin-bottom: .6rem; }
+[data-page="about"] #news .sd-sub-heading h2 { margin-bottom: 0; }
+[data-page="about"] #partnership .sd-sub-partner-contact { margin-top: 0; }
+
+[data-page="menu"] #courses .sd-sub-heading { margin-bottom: 1.15rem; }
+[data-page="menu"] .sd-menu-compare-jump { margin-bottom: .6rem; }
+[data-page="menu"] #why-sudam #course-service {
+  padding-top: .8rem;
+  border-top: 1px solid var(--sd-line);
+}
+[data-page^="course_"] #sdMain .sd-sub-course-title { padding-block: 21px 15px; }
+.sd-course-at-a-glance {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: center;
+  margin-top: 1rem;
+  border-block: 1px solid var(--sd-editorial-rule);
+}
+[data-page^="course_"] #sdMain .sd-course-at-a-glance .sd-sub-price {
+  margin: 0;
+  padding: .7rem .35rem .7rem 0;
+  font-size: clamp(16px, 4.5vw, 21px);
+}
+[data-page^="course_"] #sdMain .sd-course-at-a-glance .sd-planning-time {
+  display: grid;
+  gap: .18rem;
+  margin: 0;
+  padding: .6rem 0 .6rem .65rem;
+  border-inline-start: 1px solid var(--sd-editorial-rule);
+  background: transparent;
+  font-size: 11px;
+}
+[data-page^="course_"] .sd-course-at-a-glance .sd-planning-time span { font-size: clamp(12px, 3.4vw, 15px); }
+[data-page^="course_"] #sdMain .sd-course-details { padding-top: 27px; }
+[data-page^="course_"] #sdMain .sd-course-stage { padding-block: .65rem; }
+[data-page^="course_"] #sdMain .sd-course-stage ul { font-size: 14px; row-gap: .2rem; }
+
+[data-page^="occasion_"] .sd-editorial-hero .sd-occasion-label { font-size: 13px; letter-spacing: .08em; }
+.sd-occasion-directory a { flex: 1 0 20%; white-space: nowrap; }
+.sd-occasion-directory { column-gap: .6rem; }
+[data-page="occasions"] .sd-hub-actions { border-bottom: 0; padding-bottom: 0; }
+.sd-occasion-overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .2rem .9rem;
+  margin-bottom: 1rem;
+  border-block: 1px solid var(--sd-editorial-rule);
+}
+.sd-occasion-overview > div { display: flex; align-items: baseline; gap: .55rem; padding-block: .55rem; }
+.sd-occasion-overview > div span { color: var(--sd-sub); font-size: 12px; }
+.sd-occasion-overview strong { color: var(--tone-control-text); font-size: 18px; }
+[data-page^="occasion_"] #sdMain #space { padding-top: 24px; }
+[data-page^="occasion_"] #sdMain :is(#course, #options) { padding-top: 33px; }
+[data-page^="occasion_"] #sdMain .sd-planning-course-photo img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 57%;
+}
+[data-page^="occasion_"] .sd-planning-courses a { padding: .65rem .55rem; }
+.sd-birthday-guide > summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .2rem .5rem;
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  color: var(--tone-control-text);
+}
+.sd-birthday-guide > summary::-webkit-details-marker { display: none; }
+.sd-birthday-guide > summary span { font-family: "Noto Serif KR", serif; font-weight: 600; }
+.sd-birthday-guide > summary small { grid-column: 1; color: var(--sd-sub); font-size: 12px; }
+.sd-birthday-guide > summary::after { content: "+"; grid-area: 1 / 2 / 3 / 3; font-size: 20px; }
+.sd-birthday-guide[open] > summary::after { content: "−"; }
+.sd-birthday-content { margin-top: .6rem; padding-top: .4rem; border-top: 1px solid var(--sd-line); }
+
+[data-page="reservation"] #sdMain #booking { padding-block: 29px 36px; }
+[data-page="reservation"] #sdMain #booking .sd-sub-heading { margin-bottom: .9rem; }
+[data-page="reservation"] .sd-reservation-online { margin-top: .65rem; padding-top: .5rem; }
+[data-page="reservation"] .sd-reservation-online p { margin: 0; text-align: start; }
+[data-page="reservation"] .sd-faq-categories section + section { margin-top: 1.35rem; }
+[data-page="reservation"] .sd-faq-categories h3 {
+  margin: 0;
+  padding-block: .5rem;
+  border-bottom: 1px solid var(--sd-editorial-rule);
+  color: var(--tone-control-text);
+  font: 600 17px/1.4 "Noto Serif KR", serif;
+}
+[data-page="reservation"] .sd-faq-categories .sd-extra-faq { margin: 0; padding-inline: 0; }
+[data-page="reservation"] .sd-faq-categories summary { min-height: 44px; }
+
+[data-page="reviews"] #sdMain .sd-review-types {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 2px 5px;
+}
+[data-page="reviews"] #sdMain .sd-review-types button {
+  min-height: 44px;
+  padding: 3px 2px;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+[data-page="reviews"] #sdMain .sd-review-browse { padding-block-start: 19px; }
+[data-page="reviews"] #sdMain .sd-review-results-head { margin-block: .35rem; }
+[data-page="reviews"] #sdMain .sd-review-options { margin-top: .4rem; }
+[data-page="review_detail"] #sdMain .sd-review-empty-state { min-height: 36svh; padding-block: 36px; }
+[data-page="review_detail"] #sdMain .sd-review-empty-state > div { display: grid; gap: .35rem; justify-items: start; }
+[data-page="review_detail"] .sd-review-related--link { padding-block: .4rem 1rem; }
+[data-page="invitation"] .sd-invite-preview-link { justify-self: start; }
+[data-page="not_found"] .sd-local-links { margin-block: 1rem 0; }
+
+@media (max-width: 355px) {
+  [data-page="reviews"] #sdMain .sd-review-types { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .sd-occasion-directory a { flex-basis: 24%; }
+}

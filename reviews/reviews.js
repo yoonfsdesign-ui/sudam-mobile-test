@@ -189,7 +189,13 @@ function setupDetail(detail) {
   const back = root + (query.size ? '?' + query : '') + '#all-reviews';
 
   if (!story) {
-    detail.innerHTML = `<div class="sd-review-detail-header"><h1>후기를 찾을 수 없습니다.</h1><a class="sd-sub-button" href="${escape(back)}">이용 후기 목록으로</a></div>`;
+    detail.innerHTML = `<div class="sd-review-detail-header sd-review-empty-state">
+      <span class="sd-sub-eyebrow">이용 후기</span>
+      <h1>후기를 찾을 수 없습니다.</h1>
+      <p>이용 후기 목록에서 모임에 맞는 이야기를 찾아보세요.</p>
+      <div><a class="sd-sub-button" href="${escape(back)}">이용 후기 목록으로</a>
+        <a class="sd-review-back" href="${escape(config.nav_meeting)}">모임별 공간과 코스 보기 <span aria-hidden="true">→</span></a></div>
+    </div>`;
     return;
   }
   document.title = `${story.title} | 수담한정식`;
@@ -200,8 +206,7 @@ function setupDetail(detail) {
   const roomLink = config.nav_sudam + '?purpose=' + encodeURIComponent(roomPurpose) + '#room-guide';
   const reservation = config.nav_reservation;
   const related = stories.filter(entry => entry.id !== story.id && entry.occasion === story.occasion);
-  const browseSimilar = related.length ? `${root}?type=${story.occasion}#all-reviews` : `${root}#all-reviews`;
-  const browseLabel = related.length ? `${occasion} 후기 보기` : '전체 이용 후기 보기';
+  const browseSimilar = `${root}?type=${story.occasion}#all-reviews`;
 
   detail.innerHTML = `<article class="sd-review-detail-story">
     <header class="sd-review-detail-header">
@@ -229,11 +234,13 @@ function setupDetail(detail) {
       </div>
       <a class="sd-review-phone" href="tel:025584900">전화 문의 · 02-558-4900</a>
     </section>
-    <section class="sd-review-related" aria-labelledby="sdRelatedHeading">
+    ${related.length ? `<section class="sd-review-related" aria-labelledby="sdRelatedHeading">
       <h2 id="sdRelatedHeading">이용 후기 더 보기</h2>
       ${related.map(entry => renderCard(entry, { type: story.occasion, size: 'all', course: 'all' })).join('')}
-      <a class="sd-review-back" href="${escape(browseSimilar)}">${browseLabel} <span aria-hidden="true">→</span></a>
-    </section>
+      <a class="sd-review-back" href="${escape(browseSimilar)}">${occasion} 후기 보기 <span aria-hidden="true">→</span></a>
+    </section>` : `<div class="sd-review-related sd-review-related--link">
+      <a class="sd-review-back" href="${escape(back)}">이용 후기 목록으로 <span aria-hidden="true">→</span></a>
+    </div>`}
   </article>`;
   bindGallery($('.sd-review-detail-gallery', detail), story.photos.length);
 }
