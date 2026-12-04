@@ -196,6 +196,8 @@ function setupDetail(detail) {
   const occasion = occasions[story.occasion];
   const occasionLink = config['meeting_' + story.occasion];
   const courseLink = courseLinks.get(story.relatedCourse);
+  const roomPurpose = story.occasion === 'corporate' ? 'vip' : story.occasion;
+  const roomLink = config.nav_sudam + '?purpose=' + encodeURIComponent(roomPurpose) + '#room-guide';
   const reservation = config.nav_reservation;
   const related = stories.filter(entry => entry.id !== story.id && entry.occasion === story.occasion);
   const browseSimilar = related.length ? `${root}?type=${story.occasion}#all-reviews` : `${root}#all-reviews`;
@@ -216,6 +218,7 @@ function setupDetail(detail) {
     <section class="sd-review-planning" aria-labelledby="sdPlanHeading">
       <h2 id="sdPlanHeading">비슷한 자리를 준비하신다면</h2>
       ${occasionLink ? `<a href="${escape(occasionLink)}"><span>모임 안내<strong>${occasion}</strong></span><span aria-hidden="true">↗</span></a>` : ''}
+      <a href="${escape(roomLink)}"><span>공간 안내<strong>비슷한 모임에 맞는 룸 찾기</strong></span><span aria-hidden="true">↗</span></a>
       ${courseLink ? `<a href="${escape(courseLink.url)}"><span>함께 볼 코스<strong>${escape(courseLabel(courseLink.course))}</strong><small>${priceText(courseLink.course)}</small></span><span aria-hidden="true">↗</span></a>` : ''}
     </section>
     <section class="sd-review-detail-booking" aria-label="예약 및 문의">

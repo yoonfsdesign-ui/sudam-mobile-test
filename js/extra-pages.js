@@ -8,7 +8,7 @@
  const msg=(s)=>{if(msgEl){msgEl.textContent=s;msgEl.classList.add('is-show');clearTimeout(msgTimer);msgTimer=setTimeout(()=>msgEl.classList.remove('is-show'),3400)}};
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const num=v=>new Intl.NumberFormat('ko-KR').format(v);
- const eventTypes={family:'생신 · 가족모임',formal:'상견례',baby:'돌잔치 · 백일',vip:'비즈니스 · VIP',corporate:'학회 · 협회 · 기업',group:'단체행사',wedding:'하우스웨딩'};
+ const eventTypes={birthday:'생신잔치',family:'생신 · 가족모임',formal:'상견례',baby:'돌잔치 · 백일',vip:'비즈니스 · VIP',corporate:'학회 · 협회 · 기업',group:'단체행사',wedding:'하우스웨딩'};
  const copy=async value=>{
    try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return true}}
    catch(_e){}
@@ -17,7 +17,7 @@
  };
  // Budget estimation based on visible, provisional course price in prototype.
  $$('[data-budget]').forEach(box=>{
-   const input=$('[data-budget-people]',box),out=$('[data-budget-result]',box),unit=Number(box.dataset.unit);
+   const input=$('[data-budget-people]',box),out=$('[data-budget-result]',box),unit=Number($('[data-budget-unit]',box)?.dataset.budgetUnit||box.dataset.unit);
    if(!input||!out)return;
    const update=()=>{const n=Math.floor(Number(input.value));out.textContent=unit&&n>=1&&n<=999?'약 '+num(unit*n)+'원':unit?'1~999명 범위로 입력해 주세요':'코스 가격 확인 후 계산 가능'};
    input.addEventListener('input',update);update();
@@ -30,13 +30,18 @@
    const type=$('#sdConsultType');if(type&&eventTypes[given])type.value=given;
    const course=consult.elements.namedItem('course');
    if(course&&Array.from(course.options).some(option=>option.value===fields.get('course')))course.value=fields.get('course');
+   const room=consult.elements.room;
+   if(room&&Array.from(room.options).some(option=>option.value===fields.get('room')))room.value=fields.get('room');
+   const people=Number(fields.get('people'));
+   if(Number.isInteger(people)&&people>=1&&people<=999)consult.elements.people.value=people;
    const date=$('#sdConsultDate');if(date){const now=new Date();const local=new Date(now.getTime()-now.getTimezoneOffset()*60000);date.min=local.toISOString().slice(0,10)}
    const status=$('#sdConsultStatus');
    const createDraft=()=>{
      if(!consult.reportValidity())return null;
      const data=new FormData(consult);const typeName=eventTypes[data.get('type')]||({'general':'일반 식사 / 기타','partner':'기업 제휴 문의'}[data.get('type')]||data.get('type'));
+     const roomName=room?.selectedOptions[0]?.textContent||'미정';
      const title=`[수담한정식 상담 문의] ${data.get('name')} · ${typeName}`;
-     const body=`안녕하세요. 수담한정식 예약 및 모임 상담을 요청합니다.\n\n성함: ${data.get('name')}\n연락처: ${data.get('phone')}\n모임 유형: ${typeName}\n희망 날짜: ${data.get('date')}\n희망 시간: ${data.get('time')}\n예상 인원: ${data.get('people')}명\n관심 코스: ${data.get('course')}\n문의 내용: ${data.get('message')||'별도 요청 없음'}\n\n※ 상담 요청 메일이며, 예약 확정이 아닙니다.`;
+     const body=`안녕하세요. 수담한정식 예약 및 모임 상담을 요청합니다.\n\n성함: ${data.get('name')}\n연락처: ${data.get('phone')}\n모임 유형: ${typeName}\n희망 날짜: ${data.get('date')}\n희망 시간: ${data.get('time')}\n예상 인원: ${data.get('people')}명\n관심 코스: ${data.get('course')}\n관심 공간: ${roomName}\n문의 내용: ${data.get('message')||'별도 요청 없음'}\n\n※ 상담 요청 메일이며, 예약 확정이 아닙니다.`;
      return {title,body};
    };
    consult.addEventListener('submit',e=>{
