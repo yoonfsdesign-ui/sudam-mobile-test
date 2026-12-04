@@ -48,47 +48,85 @@ function sync(path, slots) {
   }
 }
 
+function roomPhotos(room) {
+  return room.photos?.length
+    ? `<div class="sd-room-photos">${room.photos.map(({src, alt}) => `<a href="../${text(src)}" target="_blank" rel="noopener"><img src="../${text(src)}" alt="${text(alt)}" loading="lazy"></a>`).join('')}</div>`
+    : '';
+}
+
+const roomCount = room => room.count ? `${room.count}실` : `${connections.length}개 연결 구역`;
+const roomExpansion = room => room.expansion || '독립형 공간입니다. 세부 이용 조건은 예약 상담에서 확인해 주세요.';
+
 function roomCard(id, room) {
   const purposes = allTypes.filter(([, item]) => [...item.rooms, ...(item.extraRooms || [])].includes(id)).map(([key]) => key);
-  const count = room.count ? `${room.count}실` : `${connections.length}개 연결 구역`;
-  const images = room.photos?.length
-    ? `<div class="sd-room-photos">${room.photos.map(({src, alt}) => `<a href="../${text(src)}" target="_blank" rel="noopener"><img src="../${text(src)}" alt="${text(alt)}" loading="lazy"></a>`).join('')}</div>`
-    : '<p class="sd-planning-media">룸 사진 준비 중</p>';
   return `<article class="sd-room-card" id="room-${id}" data-room-card data-room-max="${room.max}" data-room-purposes="${purposes.join(' ')}">
     <h4>${text(room.title)}</h4>
-    <p class="sd-room-capacity">${text(room.capacity)} <span>${text(count)}</span></p>
+    <p class="sd-room-capacity">${text(room.capacity)} <span>${text(roomCount(room))}</span></p>
     ${facts([['공간 특징', room.feature], ['추천 모임', room.uses]])}
     <details class="sd-extra-faq sd-room-details"><summary>공간 사진 및 이용 안내</summary>
-      ${images}
-      ${note(room.expansion || '독립형 공간입니다. 세부 이용 조건은 예약 상담에서 확인해 주세요.')}
+      ${roomPhotos(room) || '<p class="sd-planning-media">룸 사진 준비 중</p>'}
+      ${note(roomExpansion(room))}
     </details>
     ${link(consultURL('../', {room: id}), room.name + ' 상담하기')}
   </article>`;
 }
 
-const plan = `<section class="sd-room-plan" id="room-plan" aria-labelledby="sdRoomPlanHeading">
-      <h3 class="sd-sub-h3" id="sdRoomPlanHeading">룸 배치 안내도</h3>
-      ${note('공간을 누르면 룸 정보와 상담 링크를 볼 수 있습니다. 확대하면 안내도를 좌우로 이동할 수 있습니다.')}
-      <div class="sd-plan-zoom" role="group" aria-label="룸 배치도 확대" data-plan-zoom-controls hidden>
-        <button type="button" data-plan-zoom="1" aria-pressed="true">전체</button>
-        <button type="button" data-plan-zoom="1.6" aria-pressed="false">1.6배</button>
-        <button type="button" data-plan-zoom="2.4" aria-pressed="false">2.4배</button>
+function planRoomPanel(id, room) {
+  const expands = room.capacity.startsWith('확장 시 ');
+  return `<template data-plan-detail="${id}">
+    <article class="sd-plan-detail">
+      <header class="sd-plan-detail-head">
+        <div><h4>${text(room.title)}</h4><p>${text(room.feature)}</p></div>
+        <div class="sd-plan-detail-capacity"><span>${expands ? '확장 시 수용 인원' : '수용 인원'}</span>
+          <strong>${text(expands ? room.capacity.slice('확장 시 '.length) : room.capacity)}</strong><span>${text(roomCount(room))}</span></div>
+      </header>
+      <div class="sd-plan-detail-body">
+        <dl class="sd-plan-detail-facts">
+          <div><dt>추천 모임</dt><dd>${text(room.uses)}</dd></div>
+          <div><dt>룸 연결</dt><dd>${text(roomExpansion(room))}</dd></div>
+        </dl>
+        <div class="sd-plan-detail-media">${roomPhotos(room) || `<p>룸 사진 준비 중</p>${link('#space-gallery', '매장 공간 사진 보기')}`}</div>
+        ${link(consultURL('../', {room: id}), room.name + ' 예약 상담', 'sd-sub-button')}
       </div>
-      <div class="sd-plan-viewport" data-plan-viewport tabindex="0" role="region" aria-label="룸 배치도">
-        ${roomPlanSVG()}
+    </article>
+  </template>`;
+}
+
+const plan = `<section class="sd-room-plan" id="room-plan" aria-labelledby="sdRoomPlanHeading">
+      <div class="sd-plan-head">
+        <h3 class="sd-sub-h3" id="sdRoomPlanHeading">룸 배치 안내도</h3>
+        <p class="sd-plan-intro">지도나 아래 룸 이름을 눌러 공간을 살펴보세요.</p>
+      </div>
+      <div class="sd-plan-sheet">
+        <div class="sd-plan-toolbar">
+          <span class="sd-plan-wall-tag"><i aria-hidden="true"></i>가변 칸막이</span>
+          <div class="sd-plan-zoom" role="group" aria-label="룸 배치도 확대" data-plan-zoom-controls hidden>
+            <button type="button" data-plan-zoom="1" aria-pressed="true">전체</button>
+            <button type="button" data-plan-zoom="1.6" aria-pressed="false">1.6배</button>
+            <button type="button" data-plan-zoom="2.4" aria-pressed="false">2.4배</button>
+          </div>
+        </div>
+        <div class="sd-plan-viewport" data-plan-viewport tabindex="0" role="region" aria-label="룸 배치도">
+          ${roomPlanSVG()}
+        </div>
+        <p class="sd-plan-zoom-hint">좌우로 움직여 다른 구역을 볼 수 있습니다.</p>
       </div>
       <div class="sd-plan-legend" role="group" aria-label="룸 유형 선택 및 범례">
         ${['masil', 'hongsil', 'linked', 'vip', 'cheong', 'hyang'].map(id => {
           const room = rooms[id];
-          const name = id === 'linked' ? '연결형' : room.name;
-          const capacity = id === 'hyang' ? `최대 ${room.max}명` : id === 'linked' || id === 'cheong' ? room.capacity : `각 ${room.capacity}`;
+          const name = id === 'linked' ? '연결형' : room.title;
+          const capacity = id === 'hyang' ? `확장 최대 ${room.max}명` : id === 'linked' || id === 'cheong' ? room.capacity : `각 ${room.capacity}`;
           return `<a href="#room-${id}" class="sd-plan-key sd-plan-key--${id}" data-plan-room="${id}"><i aria-hidden="true"></i><span>${text(name)}<small>${text(capacity)}</small></span></a>`;
         }).join('')}
       </div>
       <p class="sd-room-status" data-plan-status role="status"></p>
-      <div class="sd-plan-selection" data-plan-selection hidden></div>
-      ${note(`점선은 가변 칸막이입니다. ${connections.join(' · ')}는 각각 연결 시 최대 ${rooms.linked.max}석입니다. 향연은 벽면을 열어 최대 ${rooms.hyang.max}명까지 이용할 수 있습니다.`)}
-      ${note('도면에는 개별 호수 표기가 없어 룸 유형별 구역으로 안내합니다. 향연의 개별 경계와 연결 단계별 정원은 상담 시 확인해 주세요.')}
+      <div class="sd-plan-selection" id="sdPlanSelection" data-plan-selection hidden></div>
+      <details class="sd-extra-faq sd-plan-connection-guide">
+        <summary>룸 연결·확장 안내</summary>
+        ${list([...connections.map(pair => `${pair} · 최대 ${rooms.linked.max}석`), `${rooms.hyang.title} · 벽면 개폐 시 최대 ${rooms.hyang.max}명`])}
+        ${note('개별 호수의 위치와 향연의 연결 단계별 정원은 상담 시 확인해 주세요.')}
+      </details>
+      ${Object.entries(rooms).map(([id, room]) => planRoomPanel(id, room)).join('\n')}
     </section>`;
 
 sync('about/index.html', {

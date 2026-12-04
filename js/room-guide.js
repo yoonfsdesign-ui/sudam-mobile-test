@@ -6,6 +6,7 @@
   const empty = guide.querySelector('[data-room-empty]');
   const cards = [...guide.querySelectorAll('[data-room-card]')];
   const planLinks = [...guide.querySelectorAll('[data-plan-room]')];
+  const planDetails = new Map([...guide.querySelectorAll('[data-plan-detail]')].map(template => [template.dataset.planDetail, template]));
   const planSelection = guide.querySelector('[data-plan-selection]');
   const planStatus = guide.querySelector('[data-plan-status]');
   const viewport = guide.querySelector('[data-plan-viewport]');
@@ -60,18 +61,15 @@
   }
 
   for (const link of planLinks) {
+    link.setAttribute('aria-controls', planSelection.id);
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       const card = cards.find(item => item.id === `room-${link.dataset.planRoom}`);
-      if (!card) return;
+      const template = planDetails.get(link.dataset.planRoom);
+      if (!card || !template) return;
       event.preventDefault();
       selectedCard = card;
-      const detail = card.cloneNode(true);
-      detail.removeAttribute('id');
-      detail.removeAttribute('data-room-card');
-      detail.hidden = false;
-      detail.querySelector('details').open = true;
-      planSelection.replaceChildren(detail);
+      planSelection.replaceChildren(template.content.cloneNode(true));
       planSelection.hidden = false;
       update();
       if (planSelection.getBoundingClientRect().top > window.innerHeight - 180) {
