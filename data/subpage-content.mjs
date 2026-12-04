@@ -8,7 +8,6 @@ export const foodRequests = '알레르기, 못 드시는 음식, 간이나 맵�
 export const equipment = ['빔프로젝터 및 스크린', '무선 마이크', '단상(연단)', '접수 테이블', '답례품 테이블', '행사용 명패', '현수막 설치'];
 export const equipmentNote = '빔프로젝터 이용 시 노트북은 고객이 개별 준비해 주세요. 행사용 명패와 현수막은 담당 직원이 설치합니다. 이용 가능 여부와 비용은 행사 규모 및 룸 구조에 따라 상담 시 안내합니다.';
 export const connections = [5, 6, 7].map(n => `마실${n} + 홍실${n}`);
-export const floorPlan = null; // Set to { src, alt } with the verified floor plan, using a site-relative path.
 export const rooms = {
   masil:   { name: '마실', title: '마실 1~7', count: 7, max: 4, capacity: '4석', feature: '소형 프라이빗 룸', uses: '가족식사, 소규모 모임', expansion: '마실 5·6·7번은 같은 번호의 홍실과 연결할 수 있습니다.' },
   hongsil: { name: '홍실', title: '홍실 1~7', count: 7, max: 6, capacity: '6석', feature: '소형 프라이빗 룸', uses: '소규모 회식, 점심모임', expansion: '홍실 5·6·7번은 같은 번호의 마실과 연결할 수 있습니다.' },

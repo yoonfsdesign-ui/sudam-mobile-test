@@ -1,5 +1,5 @@
 /* Planning and service content on subpages only. */
-.sd-subpage #sdMain :is(#room-guide, #service, #course-service, #birthday, #event-equipment, .sd-room-card) {
+.sd-subpage #sdMain :is(#room-guide, #room-plan, #service, #course-service, #birthday, #event-equipment, .sd-room-card, .sd-plan-selection) {
   scroll-margin-top: var(--sd-sub-anchor-offset, 166px);
 }
 .sd-subpage #sdMain :is([data-room-filter], [data-room-card], [data-room-empty])[hidden] { display: none; }
@@ -58,9 +58,118 @@
 .sd-room-stats strong { font: 600 clamp(25px, 7vw, 33px)/1.2 "Noto Serif KR", Georgia, serif; color: var(--tone-control-text); }
 .sd-room-stats span { font-size: 13px; color: var(--sd-sub); }
 .sd-room-guide-title, .sd-room-gallery-title { margin-top: 2rem; }
-.sd-room-plan-slot { margin: .85rem 0 1.3rem; }
-.sd-room-plan { margin-inline: 0; }
-.sd-room-plan img { width: 100%; height: auto; }
+.sd-room-plan {
+  --plan-paper: #fcf9f2;
+  --plan-ink: #3e2d20;
+  --plan-line: #92785e;
+  --plan-accent: #824522;
+  margin-block: 1.7rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--sd-line);
+}
+.sd-plan-zoom {
+  display: flex;
+  justify-content: end;
+  margin-block: 0 .4rem;
+}
+.sd-room-plan [hidden] { display: none; }
+.sd-plan-zoom button, .sd-plan-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 44px;
+  color: var(--plan-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.sd-plan-zoom button {
+  min-width: 53px;
+  padding-inline: .5rem;
+  border: 1px solid #c4b29c;
+  background: var(--plan-paper);
+  cursor: pointer;
+}
+.sd-plan-zoom button + button { margin-inline-start: -1px; }
+.sd-plan-zoom button[aria-pressed="true"] {
+  position: relative;
+  border-color: var(--plan-ink);
+  background: var(--plan-ink);
+  color: #fffaf2;
+}
+.sd-plan-viewport {
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid #d3c4b3;
+  background: var(--plan-paper);
+}
+.sd-plan-map {
+  display: block;
+  width: calc(100% * var(--sd-plan-scale, 1));
+  max-width: none;
+  height: auto;
+}
+.sd-plan-outline { fill: var(--plan-paper); }
+.sd-plan-muted { fill: #ebe5dc; }
+.sd-plan-facility { fill: #eee0cf; }
+.sd-plan-outline, .sd-plan-muted, .sd-plan-facility, .sd-plan-shape, .sd-plan-dividers {
+  stroke: var(--plan-line);
+  stroke-width: 4;
+}
+.sd-plan-stage { fill: #745b48; pointer-events: none; }
+.sd-plan-label, .sd-plan-stage-word {
+  fill: var(--plan-ink);
+  font: 650 41px/1 "Noto Sans KR", sans-serif;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.sd-plan-label-note { font-size: 29px; font-weight: 550; }
+.sd-plan-stage-word { fill: #fffaf2; font-size: 27px; }
+.sd-plan-dividers { fill: none; pointer-events: none; }
+.sd-plan-zone--masil, .sd-plan-key--masil { --zone-fill: #eee0c6; }
+.sd-plan-zone--hongsil, .sd-plan-key--hongsil { --zone-fill: #e6cab9; }
+.sd-plan-zone--vip, .sd-plan-key--vip { --zone-fill: #dacbbd; }
+.sd-plan-zone--cheong, .sd-plan-key--cheong { --zone-fill: #e6d7af; }
+.sd-plan-zone--hyang, .sd-plan-key--hyang { --zone-fill: #d8c0a5; }
+.sd-plan-shape { fill: var(--zone-fill); }
+.sd-plan-shape--open-edge { stroke: none; }
+.sd-plan-link-hit { fill: none; stroke: transparent; stroke-width: 55; pointer-events: stroke; }
+.sd-plan-link-wall { fill: none; stroke: var(--plan-accent); stroke-width: 7; stroke-dasharray: 11 7; pointer-events: none; }
+.sd-plan-entrance path { fill: none; stroke: var(--plan-accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.sd-plan-entrance text { fill: var(--plan-accent); }
+.sd-plan-zone.is-outside-filter:not([aria-current]), .sd-plan-key.is-outside-filter:not([aria-current]) { opacity: .65; }
+.sd-plan-zone:is([aria-current], :focus-visible) .sd-plan-shape,
+.sd-plan-zone.is-plan-match .sd-plan-shape { stroke: var(--plan-accent); stroke-width: 7; }
+.sd-plan-zone:is([aria-current], :focus-visible) .sd-plan-link-hit,
+.sd-plan-zone.is-plan-match .sd-plan-link-hit { stroke: #a45a2d38; }
+.sd-plan-zone:is([aria-current], :focus-visible) .sd-plan-link-wall { stroke-width: 12; }
+.sd-plan-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px .55rem;
+  margin-block: .4rem;
+}
+.sd-plan-key {
+  justify-content: start;
+  padding-inline: .25rem;
+  border-bottom: 1px solid var(--sd-line);
+  white-space: nowrap;
+}
+.sd-plan-key small { display: block; color: #644b39; font-size: 11px; font-weight: 500; line-height: 1.25; }
+.sd-plan-key i { width: 12px; height: 12px; flex: 0 0 12px; border: 1px solid var(--plan-line); background: var(--zone-fill); }
+.sd-plan-key--linked i { height: 0; border: 0; border-top: 2px dashed var(--plan-accent); }
+.sd-plan-key.is-plan-match { border-color: var(--plan-accent); }
+.sd-plan-key[aria-current], .sd-plan-key:active, .sd-plan-zoom button:active { background: #efdfcd; color: var(--plan-ink); }
+.sd-room-plan :is(button, a, .sd-plan-viewport):focus-visible { outline: 2px solid var(--plan-accent); outline-offset: 2px; }
+.sd-plan-status--announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sd-plan-selection .sd-room-card { margin-bottom: .85rem; border-inline-start: 3px solid var(--plan-accent); }
+.sd-plan-selection .sd-room-card .sd-planning-facts > div { grid-template-columns: 5em minmax(0, 1fr); }
+@media (max-width: 540px) {
+  .sd-plan-viewport:not(.is-zoomed) .sd-plan-zone .sd-plan-label { font-size: 48px; transform: translateY(10px); }
+  .sd-plan-viewport:not(.is-zoomed) .sd-plan-zone .sd-plan-label-note { display: none; }
+}
 .sd-planning-media {
   padding: 1rem .75rem;
   border: 1px dashed var(--tone-control-border);

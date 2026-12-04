@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../css/subpage-editorial.css?v=20261130-shared1"/>
 <link rel="stylesheet" href="../css/subpage-ux.css?v=20261130-shared1"/>
 <link rel="stylesheet" href="../css/site-drawer.css?v=20261130-5"/>
-<link rel="stylesheet" href="../css/subpage-content.css?v=20261204-1"/>
+<link rel="stylesheet" href="../css/subpage-content.css?v=20261204-2"/>
 </head>
 <body class="sd-subpage" data-page="about">
 <a class="sd-skip" href="#sdMain">본문 바로가기</a>
@@ -180,10 +180,6 @@
       <div class="sd-room-stats"><div><strong>27실</strong><span>프라이빗 룸</span></div><div><strong>350석</strong><span>전체 좌석</span></div></div>
       <p class="sd-sub-copy">소규모 가족식사부터 최대 100인 규모의 단체행사까지, 모임 목적과 인원에 맞춰 공간을 안내합니다. 일부 공간은 가변형 벽면을 열어 확장할 수 있습니다.</p>
       <p class="sd-planning-note">모임의 목적과 인원, 행사 구성에 따라 적합한 공간을 안내해 드립니다. 룸 배정 및 세부 이용 조건은 예약 상담 시 확인해 주세요.</p>
-      <details class="sd-extra-faq sd-room-plan-slot"><summary>전체 룸 배치 안내</summary>
-        <p class="sd-planning-media" data-room-plan-placeholder>룸 배치 안내도 준비 중</p>
-        <p class="sd-sub-copy">연결 가능 구역은 마실5 + 홍실5 · 마실6 + 홍실6 · 마실7 + 홍실7입니다. 각각 가운데 벽면을 개폐하면 최대 10석으로 이용할 수 있습니다. 연결형은 기존 룸에 포함됩니다. 향연은 벽면을 개방해 확장 시 최대 100명을 수용합니다.</p>
-      </details>
       <h3 class="sd-sub-h3 sd-room-guide-title" id="room-filter-title">인원과 목적에 맞는 룸 찾기</h3>
       <form class="sd-room-filter" data-room-filter aria-labelledby="room-filter-title" hidden>
         <label for="room-guests">예상 인원<input id="room-guests" name="people" type="number" min="1" step="1" inputmode="numeric" placeholder="예: 12"></label>
@@ -192,6 +188,74 @@
       </form>
       <p class="sd-planning-note">추천 결과는 인원 수용 범위와 모임 목적을 기준으로 한 안내입니다. 날짜별 예약 가능 여부와 실제 룸 배정은 상담 시 확인합니다.</p>
       <p class="sd-room-status" data-room-status role="status" aria-live="polite"></p>
+      <section class="sd-room-plan" id="room-plan" aria-labelledby="sdRoomPlanHeading">
+      <h3 class="sd-sub-h3" id="sdRoomPlanHeading">룸 배치 안내도</h3>
+      <p class="sd-planning-note">공간을 누르면 룸 정보와 상담 링크를 볼 수 있습니다. 확대하면 안내도를 좌우로 이동할 수 있습니다.</p>
+      <div class="sd-plan-zoom" role="group" aria-label="룸 배치도 확대" data-plan-zoom-controls hidden>
+        <button type="button" data-plan-zoom="1" aria-pressed="true">전체</button>
+        <button type="button" data-plan-zoom="1.6" aria-pressed="false">1.6배</button>
+        <button type="button" data-plan-zoom="2.4" aria-pressed="false">2.4배</button>
+      </div>
+      <div class="sd-plan-viewport" data-plan-viewport tabindex="0" role="region" aria-label="룸 배치도">
+        <svg class="sd-plan-map" viewBox="45 36 1956 936" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="sdPlanTitle sdPlanDescription">
+    <title id="sdPlanTitle">수담한정식 고객용 룸 배치도</title>
+    <desc id="sdPlanDescription">정문은 왼쪽 아래, 로비는 왼쪽, 화장실은 왼쪽 위입니다. 가운데 두 줄은 위쪽 마실과 아래쪽 홍실, 아래쪽 다섯 구획은 귀빈입니다. 로비 옆에 청실, 위쪽 무대 옆에 향연이 있습니다. 가운데 오른쪽 세 구획의 점선은 가변 칸막이입니다. 개별 호수 위치는 표시하지 않았습니다.</desc>
+    <rect class="sd-plan-outline" x="145" y="73" width="1827" height="866" rx="3"/>
+    <path class="sd-plan-muted" d="M1677 73H1972V939H1478V652H1663V383H1677ZM145 73H398V250H250V338H145ZM145 720H369V939H145ZM1193 651H1478V939H1193Z"/>
+    <path class="sd-plan-facility" d="M398 73H490V250H398ZM490 73H669V314H568V251H490Z"/>
+    <path class="sd-plan-muted" d="M286 252H347V280H406V316H286Z"/>
+    <g aria-hidden="true">
+      <text class="sd-plan-label" x="443" y="150">남자<tspan class="sd-plan-label-note" x="443" dy="33">화장실</tspan></text>
+      <text class="sd-plan-label" x="579" y="153">여자<tspan class="sd-plan-label-note" x="579" dy="33">화장실</tspan></text>
+      <text class="sd-plan-label" x="338" y="361">카운터</text>
+      <text class="sd-plan-label" x="281" y="524">로비</text>
+      <text class="sd-plan-label" x="1825" y="466">관계자 구역</text>
+      <text class="sd-plan-label" x="1110" y="354">복도</text>
+      <text class="sd-plan-label" x="961" y="621">복도</text>
+      <text class="sd-plan-label" x="1332" y="783">계단</text>
+    </g>
+    <a class="sd-plan-zone sd-plan-zone--hyang" href="#room-hyang" data-plan-room="hyang" aria-label="향연 1~7, 확장 시 최대 100명">
+      <rect class="sd-plan-shape" x="669" y="73" width="927" height="241"/>
+      <text class="sd-plan-label" x="1142" y="174">향연<tspan class="sd-plan-label-note" x="1142" dy="33">확장 시 최대 100명</tspan></text>
+    </a>
+    <rect class="sd-plan-stage" x="677" y="82" width="51" height="222" aria-hidden="true"/>
+    <text class="sd-plan-stage-word" x="704" y="181" aria-hidden="true"><tspan x="704">무</tspan><tspan x="704" dy="31">대</tspan></text>
+    <a class="sd-plan-zone sd-plan-zone--cheong" href="#room-cheong" data-plan-room="cheong" aria-label="청실, 최대 48명">
+      <rect class="sd-plan-shape" x="416" y="408" width="189" height="378"/>
+      <text class="sd-plan-label" x="510" y="567">청실<tspan class="sd-plan-label-note" x="510" dy="33">최대 48명</tspan></text>
+    </a>
+    <a class="sd-plan-zone sd-plan-zone--vip" href="#room-vip" data-plan-room="vip" aria-label="귀빈 1~5, 12석">
+      <path class="sd-plan-shape" d="M605 651H1193V939H584V786H605Z"/>
+      <text class="sd-plan-label" x="898" y="804">귀빈<tspan class="sd-plan-label-note" x="898" dy="33">각 12석</tspan></text>
+    </a>
+    <path class="sd-plan-dividers" d="M697 651V939M824 651V939M951 651V939M1074 651V939" aria-hidden="true"/>
+    <a class="sd-plan-zone sd-plan-zone--masil" href="#room-masil" data-plan-room="masil" aria-label="마실 1~7, 4석">
+      <rect class="sd-plan-shape sd-plan-shape--open-edge" x="670" y="378" width="932" height="80"/>
+      <text class="sd-plan-label" x="934" y="414">마실<tspan class="sd-plan-label-note" x="934" dy="33">각 4석</tspan></text>
+    </a>
+    <a class="sd-plan-zone sd-plan-zone--hongsil" href="#room-hongsil" data-plan-room="hongsil" aria-label="홍실 1~7, 6석">
+      <rect class="sd-plan-shape sd-plan-shape--open-edge" x="670" y="458" width="932" height="108"/>
+      <text class="sd-plan-label" x="934" y="508">홍실<tspan class="sd-plan-label-note" x="934" dy="33">각 6석</tspan></text>
+    </a>
+    <path class="sd-plan-dividers" d="M670 378H1602V566H670ZM670 458H1235M1320 458H1367M1456 458H1503M1581 458H1602 M795 378V566M933 378V566M1072 378V566M1218 378V566M1344 378V566M1480 378V566" aria-hidden="true"/>
+    <a class="sd-plan-zone sd-plan-zone--linked" href="#room-linked" data-plan-room="linked" aria-label="마실·홍실 연결형, 최대 10석">
+      <path class="sd-plan-link-hit" d="M1235 458H1320"/><path class="sd-plan-link-wall" d="M1235 458H1320"/><path class="sd-plan-link-hit" d="M1367 458H1456"/><path class="sd-plan-link-wall" d="M1367 458H1456"/><path class="sd-plan-link-hit" d="M1503 458H1581"/><path class="sd-plan-link-wall" d="M1503 458H1581"/>
+    </a>
+    <g class="sd-plan-entrance" aria-hidden="true">
+      <path d="M77 885h75m-20-16 20 16-20 16"/>
+      <text class="sd-plan-label" x="217" y="899">정문</text>
+    </g>
+  </svg>
+      </div>
+      <div class="sd-plan-legend" role="group" aria-label="룸 유형 선택 및 범례">
+        <a href="#room-masil" class="sd-plan-key sd-plan-key--masil" data-plan-room="masil"><i aria-hidden="true"></i><span>마실<small>각 4석</small></span></a><a href="#room-hongsil" class="sd-plan-key sd-plan-key--hongsil" data-plan-room="hongsil"><i aria-hidden="true"></i><span>홍실<small>각 6석</small></span></a><a href="#room-linked" class="sd-plan-key sd-plan-key--linked" data-plan-room="linked"><i aria-hidden="true"></i><span>연결형<small>최대 10석</small></span></a><a href="#room-vip" class="sd-plan-key sd-plan-key--vip" data-plan-room="vip"><i aria-hidden="true"></i><span>귀빈<small>각 12석</small></span></a><a href="#room-cheong" class="sd-plan-key sd-plan-key--cheong" data-plan-room="cheong"><i aria-hidden="true"></i><span>청실<small>최대 48명</small></span></a><a href="#room-hyang" class="sd-plan-key sd-plan-key--hyang" data-plan-room="hyang"><i aria-hidden="true"></i><span>향연<small>최대 100명</small></span></a>
+      </div>
+      <p class="sd-room-status" data-plan-status role="status"></p>
+      <div class="sd-plan-selection" data-plan-selection hidden></div>
+      <p class="sd-planning-note">점선은 가변 칸막이입니다. 마실5 + 홍실5 · 마실6 + 홍실6 · 마실7 + 홍실7는 각각 연결 시 최대 10석입니다. 향연은 벽면을 열어 최대 100명까지 이용할 수 있습니다.</p>
+      <p class="sd-planning-note">도면에는 개별 호수 표기가 없어 룸 유형별 구역으로 안내합니다. 향연의 개별 경계와 연결 단계별 정원은 상담 시 확인해 주세요.</p>
+    </section>
+      <h3 class="sd-sub-h3 sd-room-guide-title" id="room-list">룸 유형별 상세 안내</h3>
       <div class="sd-room-grid"><article class="sd-room-card" id="room-masil" data-room-card data-room-max="4" data-room-purposes="formal family vip">
     <h4>마실 1~7</h4>
     <p class="sd-room-capacity">4석 <span>7실</span></p>
@@ -297,6 +361,6 @@
 <script src="../js/site-config.js?v=20261022-59"></script>
 <script src="../js/main.js?v=20261130-drawer2"></script>
 <script src="../js/subpages.js?v=20261130-ux1"></script>
-<script src="../js/room-guide.js?v=20261204-1" defer></script>
+<script src="../js/room-guide.js?v=20261204-2" defer></script>
 </body>
 </html>
